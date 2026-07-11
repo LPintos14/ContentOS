@@ -1,0 +1,37 @@
+{
+  "_doc": "Manifest for Phase 3 — Executive & Management Layer. Build phase; opts into the Self-Review gate (ADR-0002). Produces a formal revision of the Phase 2 Organization Design.",
+  "id": "executive-management-design",
+  "number": 3,
+  "name": "Executive & Management Layer",
+  "rung": "design",
+  "role": {
+    "system_prompt": "SYSTEM-PROMPT.md",
+    "script": "DESIGN-GUIDE.md",
+    "master_prompt": "../../prompts/master-prompt.md"
+  },
+  "consumes": [
+    "organization-design (approved)",
+    "architecture-review-report (approved)"
+  ],
+  "self_review": true,
+  "produces": {
+    "artifact": "executive-management-design",
+    "template": "REPORT-TEMPLATE.md",
+    "output": "../../artifacts/executive-management-design-<date>.md"
+  },
+  "exit_criteria": [
+    { "id": "five-executives-defined",   "text": "All five executives (CEO, CTO, COO, CMO, CFO) are fully specified." },
+    { "id": "eleven-attributes-complete", "text": "Every executive defines all 11 attributes with no placeholders." },
+    { "id": "phase2-reconciled",         "text": "The design reconciles explicitly with the approved Phase 2 organization; no orphan roles." },
+    { "id": "authority-consistent",      "text": "Decision authority is consistent with the decision-rights matrix; every change is a declared revision." },
+    { "id": "failure-handling-defined",  "text": "Every executive has failure handling including an override or replacement path." },
+    { "id": "nothing-implemented",       "text": "Nothing was implemented; the deliverable is design only." },
+    { "id": "report-generated",          "text": "The Executive & Management Design exists in artifacts/ and follows the template." }
+  ],
+  "gate": {
+    "requires_all_criteria": true,
+    "requires_approval": true,
+    "approver": "stakeholder"
+  },
+  "next": null
+}

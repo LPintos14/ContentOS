@@ -4,7 +4,7 @@
 **Designer:** Chief Software Architect
 **Date:** 2026-07-11
 **Inputs:** Approved [Architecture Review Report](architecture-review-report-2026-07-11.md); Strategic Discovery pending → assumptions stated in §2
-**Status:** Draft
+**Status:** Approved
 
 ---
 
@@ -321,7 +321,7 @@ are: final gate approvals, security accountability, spend, and external signatur
 
 ### Sign-off
 - **Designer:** Chief Software Architect · 2026-07-11
-- **Approved by:** _pending stakeholder_ · —
+- **Approved by:** Stakeholder (Liliana) · 2026-07-11
 
 > Approval makes this the organization of record. Later phases staff, tool, and automate
 > *this* design — changes to it are new revisions, not silent drift.

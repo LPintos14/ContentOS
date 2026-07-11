@@ -40,6 +40,13 @@
       "rung": "design",
       "path": "../phases/phase-2-organization-design",
       "manifest": "phase.json"
+    },
+    {
+      "id": "executive-management-design",
+      "number": 3,
+      "rung": "design",
+      "path": "../phases/phase-3-executive-management",
+      "manifest": "phase.json"
     }
   ]
 }
