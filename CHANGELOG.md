@@ -51,7 +51,14 @@ All notable changes to ContentOS are documented here. The format follows
   Worker Contract (stateless, engagement-scoped, idempotent, failure-typed, uniformly
   logged) and four agent-grade worker specs (12 attributes each), plus three
   declared-future workers with staffing triggers (REV-6) and the Technical Writer
-  re-scoped to engagement form (REV-7).
+  re-scoped to engagement form (REV-7). **Approved by the stakeholder 2026-07-11.**
+- Phase 5 (Workflow Engine) module registered in the pipeline.
+- Workflow Engine Design ([artifacts/](artifacts/workflow-engine-design-2026-07-11.md)):
+  13-state task lifecycle, event-sourced system of record (REV-8, resolving ARF-05 at
+  design level), typed retries with idempotency end-to-end, approval routing derived from
+  the decision-rights matrix, replay-based recovery, conflict prevention by construction,
+  and a closed list of eight human intervention points; includes the three required
+  decision trees.
 
 ---
 

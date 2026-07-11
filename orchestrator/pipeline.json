@@ -54,6 +54,13 @@
       "rung": "design",
       "path": "../phases/phase-4-worker-system",
       "manifest": "phase.json"
+    },
+    {
+      "id": "workflow-engine-design",
+      "number": 5,
+      "rung": "design",
+      "path": "../phases/phase-5-workflow-engine",
+      "manifest": "phase.json"
     }
   ]
 }

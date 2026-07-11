@@ -1,0 +1,38 @@
+{
+  "_doc": "Manifest for Phase 5 — Workflow Engine. Build phase; opts into the Self-Review gate (ADR-0002). Designs the task engine that executes the approved organization; settles ARF-07's execution contract.",
+  "id": "workflow-engine-design",
+  "number": 5,
+  "name": "Workflow Engine",
+  "rung": "design",
+  "role": {
+    "system_prompt": "SYSTEM-PROMPT.md",
+    "script": "DESIGN-GUIDE.md",
+    "master_prompt": "../../prompts/master-prompt.md"
+  },
+  "consumes": [
+    "worker-system-design (approved)",
+    "executive-management-design (approved)",
+    "organization-design (approved)"
+  ],
+  "self_review": true,
+  "produces": {
+    "artifact": "workflow-engine-design",
+    "template": "REPORT-TEMPLATE.md",
+    "output": "../../artifacts/workflow-engine-design-<date>.md"
+  },
+  "exit_criteria": [
+    { "id": "eleven-aspects-covered",   "text": "All 11 aspects are designed, lifecycle through human intervention points." },
+    { "id": "lifecycle-closed",         "text": "The task lifecycle is a closed state machine: every state has entry, exits, and an owner; no dead ends." },
+    { "id": "decision-trees-included",  "text": "Decision trees exist for failure handling, approval routing, and escalation." },
+    { "id": "human-points-closed-list", "text": "Human intervention points are a finite, explicit, justified, SLA-bound list." },
+    { "id": "consistent-with-approved", "text": "The engine honors the Worker Contract, decision rights, and failure typing; divergences are declared revisions." },
+    { "id": "no-code-generated",        "text": "No code was generated; the deliverable is design only." },
+    { "id": "report-generated",         "text": "The Workflow Engine Design exists in artifacts/ and follows the template." }
+  ],
+  "gate": {
+    "requires_all_criteria": true,
+    "requires_approval": true,
+    "approver": "stakeholder"
+  },
+  "next": null
+}

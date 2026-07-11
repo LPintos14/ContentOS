@@ -20,8 +20,10 @@ phase produces (e.g. the Strategic Discovery Report, the Architecture Review Rep
 | [Organization Design](organization-design-2026-07-11.md) | 2 | Approved | Executive sections → Executive & Management Design |
 | [Self-Review Record — Phase 2](self-review-phase-2-2026-07-11.md) | 2 (gate) | Final | — |
 | [Executive & Management Design](executive-management-design-2026-07-11.md) | 3 | Approved | — |
-| [Worker System Design](worker-system-design-2026-07-11.md) | 4 | Draft | — |
+| [Worker System Design](worker-system-design-2026-07-11.md) | 4 | Approved | — |
 | [Self-Review Record — Phase 4](self-review-phase-4-2026-07-11.md) | 4 (gate) | Final | — |
+| [Workflow Engine Design](workflow-engine-design-2026-07-11.md) | 5 | Draft | — |
+| [Self-Review Record — Phase 5](self-review-phase-5-2026-07-11.md) | 5 (gate) | Final | — |
 | [Self-Review Record — Phase 3](self-review-phase-3-2026-07-11.md) | 3 (gate) | Final | — |
 
 Maintained by the Knowledge Curator role; updated in the same change as any new or

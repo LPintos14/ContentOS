@@ -4,7 +4,7 @@
 **Designer:** Chief Software Architect (CTO)
 **Date:** 2026-07-11
 **Base documents:** [Organization Design](organization-design-2026-07-11.md) (Approved) · [Executive & Management Design](executive-management-design-2026-07-11.md) (Approved)
-**Status:** Draft
+**Status:** Approved
 
 ---
 
@@ -164,7 +164,7 @@ decision rights; learn — Knowledge Curator. The Watchdog observes every step's
 
 ### Sign-off
 - **Designer:** Chief Software Architect (CTO) · 2026-07-11
-- **Approved by:** _pending stakeholder_ · —
+- **Approved by:** Stakeholder (Liliana) · 2026-07-11
 
 > On approval, each worker spec becomes the source for its prompt specification
 > (prompt-template.md) in the Implement rung.
