@@ -44,6 +44,7 @@ is where artifacts start to appear.
 | **3** | [Executive & Management Layer](phases/phase-3-executive-management/) | Design | Executive & Management Design |
 | **4** | [Worker System](phases/phase-4-worker-system/) | Design | Worker System Design |
 | **5** | [Workflow Engine](phases/phase-5-workflow-engine/) | Design | Workflow Engine Design |
+| **6** | [Knowledge System](phases/phase-6-knowledge-system/) | Design | Knowledge System Design |
 | … | *(future phases plug in here)* | … | … |
 
 Each phase lives in `phases/<phase-folder>/` and is fully self-contained:

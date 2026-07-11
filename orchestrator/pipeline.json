@@ -61,6 +61,13 @@
       "rung": "design",
       "path": "../phases/phase-5-workflow-engine",
       "manifest": "phase.json"
+    },
+    {
+      "id": "knowledge-system-design",
+      "number": 6,
+      "rung": "design",
+      "path": "../phases/phase-6-knowledge-system",
+      "manifest": "phase.json"
     }
   ]
 }

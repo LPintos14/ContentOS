@@ -4,7 +4,7 @@
 **Designer:** Chief Software Architect (CTO)
 **Date:** 2026-07-11
 **Base documents:** [Worker System](worker-system-design-2026-07-11.md) · [Executive & Management](executive-management-design-2026-07-11.md) · [Organization Design](organization-design-2026-07-11.md) (all Approved)
-**Status:** Draft
+**Status:** Approved
 
 ---
 
@@ -280,7 +280,7 @@ escalation raised by a worker/system
 
 ### Sign-off
 - **Designer:** Chief Software Architect (CTO) · 2026-07-11
-- **Approved by:** _pending stakeholder_ · —
+- **Approved by:** Stakeholder (Liliana) · 2026-07-11
 
 > On approval, this design becomes the specification base for the engine's implementation
 > SPECs in the Implement rung — ARF-03/04/05/07 are its first tickets.

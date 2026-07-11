@@ -1,0 +1,38 @@
+{
+  "_doc": "Manifest for Phase 6 — Knowledge System. Build phase; opts into the Self-Review gate (ADR-0002). Unifies existing knowledge assets into a tiered system and adds memory, context, search, and the learning loop.",
+  "id": "knowledge-system-design",
+  "number": 6,
+  "name": "Knowledge System",
+  "rung": "design",
+  "role": {
+    "system_prompt": "SYSTEM-PROMPT.md",
+    "script": "DESIGN-GUIDE.md",
+    "master_prompt": "../../prompts/master-prompt.md"
+  },
+  "consumes": [
+    "workflow-engine-design (approved)",
+    "worker-system-design (approved)",
+    "the existing foundation (docs/, decisions/, templates/, prompts/)"
+  ],
+  "self_review": true,
+  "produces": {
+    "artifact": "knowledge-system-design",
+    "template": "REPORT-TEMPLATE.md",
+    "output": "../../artifacts/knowledge-system-design-<date>.md"
+  },
+  "exit_criteria": [
+    { "id": "eleven-components-covered", "text": "All 11 components are designed, knowledge base through learning strategy." },
+    { "id": "single-source-of-truth",    "text": "Every knowledge type has exactly one authoritative home and one owning role." },
+    { "id": "memory-tiers-defined",      "text": "Memory tiers are defined with write paths, consistent with stateless workers." },
+    { "id": "context-bounded",           "text": "Context management is bounded and explicit: assembly order, relevance, freshness, hard budget." },
+    { "id": "learning-loop-closed",      "text": "The learning loop is closed (observe, distill, update, operate) with owners and cadences." },
+    { "id": "nothing-implemented",       "text": "Nothing was implemented; the deliverable is design only." },
+    { "id": "report-generated",          "text": "The Knowledge System Design exists in artifacts/ and follows the template." }
+  ],
+  "gate": {
+    "requires_all_criteria": true,
+    "requires_approval": true,
+    "approver": "stakeholder"
+  },
+  "next": null
+}

@@ -58,7 +58,14 @@ All notable changes to ContentOS are documented here. The format follows
   design level), typed retries with idempotency end-to-end, approval routing derived from
   the decision-rights matrix, replay-based recovery, conflict prevention by construction,
   and a closed list of eight human intervention points; includes the three required
-  decision trees.
+  decision trees. **Approved by the stakeholder 2026-07-11.**
+- Phase 6 (Knowledge System) module registered in the pipeline.
+- Knowledge System Design
+  ([artifacts/](artifacts/knowledge-system-design-2026-07-11.md)): four-tier model
+  (Canonical, Operational, Episodic, Distilled) with a 13-type taxonomy (one home, one
+  owner each), Curator-mediated shared writes, bounded context assembly with freshness
+  rules, question-routed search with a declared escalation trigger, the closed learning
+  loop feeding autonomization trust gates, and the learnings register (REV-9).
 
 ---
 
