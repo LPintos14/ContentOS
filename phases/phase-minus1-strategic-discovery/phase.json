@@ -1,0 +1,31 @@
+{
+  "_doc": "Machine-readable manifest for Phase -1. The orchestrator reads this to know how to run the phase, what it produces, and when it is allowed to advance.",
+  "id": "strategic-discovery",
+  "number": -1,
+  "name": "Strategic Discovery",
+  "rung": "think",
+  "role": {
+    "system_prompt": "SYSTEM-PROMPT.md",
+    "script": "INTERVIEW.md"
+  },
+  "consumes": [],
+  "self_review": false,
+  "produces": {
+    "artifact": "strategic-discovery-report",
+    "template": "REPORT-TEMPLATE.md",
+    "output": "../../artifacts/strategic-discovery-report.md"
+  },
+  "exit_criteria": [
+    { "id": "all-areas-explored",    "text": "All 7 interview areas have been explored, not merely asked." },
+    { "id": "assumptions-challenged", "text": "Every stated assumption has been surfaced and challenged at least once." },
+    { "id": "hidden-items-found",    "text": "Hidden requirements, risks, and opportunities have been identified." },
+    { "id": "open-questions-logged", "text": "Remaining unknowns are captured explicitly as Open Questions." },
+    { "id": "report-generated",      "text": "A complete Strategic Discovery Report has been generated." }
+  ],
+  "gate": {
+    "requires_all_criteria": true,
+    "requires_approval": true,
+    "approver": "stakeholder"
+  },
+  "next": "architecture-review"
+}

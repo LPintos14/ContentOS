@@ -1,0 +1,35 @@
+{
+  "_doc": "Manifest for Phase 1 — Architecture Review. First build phase; opts into the Self-Review gate (ADR-0002).",
+  "id": "architecture-review",
+  "number": 1,
+  "name": "Architecture Review",
+  "rung": "design",
+  "role": {
+    "system_prompt": "SYSTEM-PROMPT.md",
+    "script": "REVIEW-CHECKLIST.md",
+    "master_prompt": "../../prompts/master-prompt.md"
+  },
+  "consumes": [
+    "strategic-discovery-report",
+    "the complete project as it exists"
+  ],
+  "self_review": true,
+  "produces": {
+    "artifact": "architecture-review-report",
+    "template": "REPORT-TEMPLATE.md",
+    "output": "../../artifacts/architecture-review-report-<date>.md"
+  },
+  "exit_criteria": [
+    { "id": "all-lenses-applied",       "text": "All nine review lenses were applied to the entire project." },
+    { "id": "findings-actionable",      "text": "Every finding has a severity and an actionable recommendation." },
+    { "id": "findings-honest",          "text": "Findings are honest, including ones that implicate earlier decisions." },
+    { "id": "no-production-code",       "text": "No production code was generated during the review." },
+    { "id": "report-generated",         "text": "The Architecture Review Report exists in artifacts/ and follows the template." }
+  ],
+  "gate": {
+    "requires_all_criteria": true,
+    "requires_approval": true,
+    "approver": "stakeholder"
+  },
+  "next": null
+}

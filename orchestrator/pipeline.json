@@ -1,0 +1,41 @@
+{
+  "_doc": "ContentOS master pipeline. The ordered list of phases. The orchestrator walks this top-to-bottom and will not enter a phase until the previous one has passed its gate. To add a phase: append an entry to 'phases' (in order) and drop a phase.json in its folder.",
+  "version": 1,
+  "name": "ContentOS",
+  "methodology": [
+    "think", "design", "document", "implement",
+    "optimize", "scale", "automate", "autonomize"
+  ],
+  "state_file": ".state.json",
+  "self_review": {
+    "_doc": "The Self-Review gate. Applied to any phase with 'self_review': true (the build phases, 1-8), on top of that phase's own exit_criteria, before it may advance. See prompts/self-review.md.",
+    "prompt": "../prompts/self-review.md",
+    "checks": [
+      { "id": "sr-priorities",             "text": "The 9 priorities were honored, in order, over implementation speed." },
+      { "id": "sr-sustainability",         "text": "Choices favor long-term sustainability, not short-term speed." },
+      { "id": "sr-assumptions",            "text": "Missing information was asked about or assumptions were explicitly stated." },
+      { "id": "sr-decisions-documented",   "text": "Every important decision is recorded as an ADR or CDR." },
+      { "id": "sr-single-responsibility",  "text": "Every component has a single responsibility." },
+      { "id": "sr-observable",             "text": "Every workflow is observable." },
+      { "id": "sr-retries",                "text": "Every automation supports retries." },
+      { "id": "sr-abstracted",             "text": "Every integration is abstracted behind a boundary." },
+      { "id": "sr-testable",               "text": "Every module is independently testable." }
+    ]
+  },
+  "phases": [
+    {
+      "id": "strategic-discovery",
+      "number": -1,
+      "rung": "think",
+      "path": "../phases/phase-minus1-strategic-discovery",
+      "manifest": "phase.json"
+    },
+    {
+      "id": "architecture-review",
+      "number": 1,
+      "rung": "design",
+      "path": "../phases/phase-1-architecture-review",
+      "manifest": "phase.json"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# Architecture Decision Records (ADR)
+
+**Purpose:** the permanent, append-only log of **technical and architectural** decisions.
+
+An ADR captures a decision, the context that forced it, the options weighed, and the
+consequences accepted — so that future contributors understand *why*, not just *what*.
+
+## Conventions
+
+- One file per decision: `NNNN-<slug>.md`, using the [ADR template](../../templates/adr-template.md).
+- Numbers are sequential, zero-padded to 4 digits, and **never reused**.
+- Records are **append-only**: to change a decision, write a new ADR whose `Supersedes`
+  field points back, and set the old one's status to `Superseded by ADR-NNNN`.
+- ADRs are for **technical** choices. Business choices are [CDRs](../cdr/).
+
+## When to write one
+
+Write an ADR for any decision that is costly to reverse or shapes the system: a new
+top-level directory, a framework or datastore choice, a public contract, a
+cross-cutting pattern, a significant dependency.
+
+## Index
+
+| ADR | Title | Status | Date |
+|-----|-------|--------|------|
+| [0001](0001-documentation-first-foundation.md) | Documentation-first enterprise foundation | Accepted | 2026-07-11 |
+| [0002](0002-governing-prompts-and-self-review-gate.md) | Governing prompts as first-class artifacts and the Self-Review gate | Accepted | 2026-07-11 |

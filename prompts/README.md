@@ -1,0 +1,31 @@
+# Governing Prompts
+
+**Purpose:** the cross-cutting prompts that govern how ContentOS operates across *all*
+phases. Unlike a phase's `SYSTEM-PROMPT.md` (which is scoped to one phase), these apply to
+the whole workflow.
+
+Prompts are production artifacts: versioned, reviewed, and tested per the
+[prompt template](../docs/templates/prompt-template.md) and the
+[review process](../docs/foundation/review-process.md).
+
+## Contents
+
+| Prompt | Role |
+|--------|------|
+| [master-prompt.md](master-prompt.md) | The **Chief Software Architect** identity loaded for every design and build phase. The standing constitution for how the AI thinks. |
+| [self-review.md](self-review.md) | The **Self-Review gate** pasted/run after every build phase (1–8) *before* advancing. Enforced by the [orchestrator](../orchestrator/README.md). |
+
+## How they fit together
+
+```
+        master-prompt.md  ── loaded once, governs the whole run
+                │
+                ▼
+   ┌─────────────────────────────┐
+   │  Run a phase (its own role)  │
+   └───────────────┬─────────────┘
+                   ▼
+        self-review.md  ── run after phases 1–8, as a hard gate
+                   ▼
+        advance only if the review passes
+```
