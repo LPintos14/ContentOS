@@ -40,6 +40,7 @@ is where artifacts start to appear.
 | **-1** | [Strategic Discovery](phases/phase-minus1-strategic-discovery/) | Think | Strategic Discovery Report |
 | **0** | Repository Foundation *(one-time, already done)* | Document | The [Engineering Handbook](docs/README.md) |
 | **1** | [Architecture Review](phases/phase-1-architecture-review/) | Design | Architecture Review Report |
+| **2** | [Organization Design](phases/phase-2-organization-design/) | Design | Organization Design Document |
 | … | *(future phases plug in here)* | … | … |
 
 Each phase lives in `phases/<phase-folder>/` and is fully self-contained:

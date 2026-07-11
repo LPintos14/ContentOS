@@ -28,7 +28,15 @@ All notable changes to ContentOS are documented here. The format follows
   gate — registered in the pipeline after Strategic Discovery.
 - First Architecture Review Report
   ([artifacts/](artifacts/architecture-review-report-2026-07-11.md)): nine findings
-  (ARF-01…09), severity-ranked, with a recommended remediation sequence.
+  (ARF-01…09), severity-ranked, with a recommended remediation sequence. **Approved by the
+  stakeholder 2026-07-11.**
+- Phase 2 (Organization Design) module registered in the pipeline after Architecture
+  Review.
+- Organization Design Document
+  ([artifacts/](artifacts/organization-design-2026-07-11.md)): 13 roles across the six
+  layers (Executive, Management, Worker, Infrastructure, Knowledge, Automation), each with
+  the nine attributes, plus decision-rights matrix, escalation map, and autonomization
+  trajectory.
 
 ---
 

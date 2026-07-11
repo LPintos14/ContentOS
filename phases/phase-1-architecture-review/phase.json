@@ -31,5 +31,5 @@
     "requires_approval": true,
     "approver": "stakeholder"
   },
-  "next": null
+  "next": "organization-design"
 }

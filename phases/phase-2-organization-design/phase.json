@@ -1,0 +1,37 @@
+{
+  "_doc": "Manifest for Phase 2 — Organization Design. Build phase; opts into the Self-Review gate (ADR-0002).",
+  "id": "organization-design",
+  "number": 2,
+  "name": "Organization Design",
+  "rung": "design",
+  "role": {
+    "system_prompt": "SYSTEM-PROMPT.md",
+    "script": "DESIGN-GUIDE.md",
+    "master_prompt": "../../prompts/master-prompt.md"
+  },
+  "consumes": [
+    "strategic-discovery-report",
+    "architecture-review-report"
+  ],
+  "self_review": true,
+  "produces": {
+    "artifact": "organization-design",
+    "template": "REPORT-TEMPLATE.md",
+    "output": "../../artifacts/organization-design-<date>.md"
+  },
+  "exit_criteria": [
+    { "id": "six-layers-designed",     "text": "All six layers are designed with the roles the business requires." },
+    { "id": "nine-attributes-complete", "text": "Every role defines all nine attributes with no placeholders." },
+    { "id": "decision-rights-unique",  "text": "Every decision type has exactly one owning role." },
+    { "id": "escalations-terminate",   "text": "Every escalation path terminates at a role with resolving authority." },
+    { "id": "staffing-explicit",       "text": "Every role is explicitly Human, AI, or Hybrid, with its autonomization trajectory." },
+    { "id": "nothing-implemented",     "text": "Nothing was implemented; the deliverable is design only." },
+    { "id": "report-generated",        "text": "The Organization Design Document exists in artifacts/ and follows the template." }
+  ],
+  "gate": {
+    "requires_all_criteria": true,
+    "requires_approval": true,
+    "approver": "stakeholder"
+  },
+  "next": null
+}

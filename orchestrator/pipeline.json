@@ -33,6 +33,13 @@
       "rung": "design",
       "path": "../phases/phase-1-architecture-review",
       "manifest": "phase.json"
+    },
+    {
+      "id": "organization-design",
+      "number": 2,
+      "rung": "design",
+      "path": "../phases/phase-2-organization-design",
+      "manifest": "phase.json"
     }
   ]
 }
