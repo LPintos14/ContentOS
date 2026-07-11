@@ -39,6 +39,7 @@ human, an AI agent, or a hybrid; the design is the same either way.
 
 - [ ] All six layers are designed, with at least the roles the business requires.
 - [ ] Every role defines all nine attributes — no placeholders.
+- [ ] Every decision type has exactly one owning role.
 - [ ] Every escalation path terminates at a role with authority to decide.
 - [ ] Human vs. AI vs. hybrid assignment is explicit for every role.
 - [ ] Nothing was implemented — the deliverable is design only.
