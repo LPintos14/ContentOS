@@ -66,6 +66,15 @@ All notable changes to ContentOS are documented here. The format follows
   owner each), Curator-mediated shared writes, bounded context assembly with freshness
   rules, question-routed search with a declared escalation trigger, the closed learning
   loop feeding autonomization trust gates, and the learnings register (REV-9).
+  **Approved by the stakeholder 2026-07-11.**
+- Phase 7 (Infrastructure) module registered in the pipeline.
+- Infrastructure Design
+  ([artifacts/](artifacts/infrastructure-design-2026-07-11.md)): git-native,
+  single-platform (GitHub, pending ADR-0003) infrastructure — nine components designed
+  now, six deferred with numeric triggers; framework/instance separation at the repo
+  boundary (REV-10, resolving ARF-03 at design level); CI check table enforcing every
+  documented quality gate (ARF-02 design); RPO ≤ one push / RTO ≤ 1 h disaster recovery
+  with quarterly tests; the consolidated scalability trigger table as standing growth plan.
 
 ---
 

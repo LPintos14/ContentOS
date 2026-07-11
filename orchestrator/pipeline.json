@@ -68,6 +68,13 @@
       "rung": "design",
       "path": "../phases/phase-6-knowledge-system",
       "manifest": "phase.json"
+    },
+    {
+      "id": "infrastructure-design",
+      "number": 7,
+      "rung": "design",
+      "path": "../phases/phase-7-infrastructure",
+      "manifest": "phase.json"
     }
   ]
 }

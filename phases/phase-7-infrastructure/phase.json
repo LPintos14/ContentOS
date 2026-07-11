@@ -1,0 +1,38 @@
+{
+  "_doc": "Manifest for Phase 7 — Infrastructure. Build phase; opts into the Self-Review gate (ADR-0002). Boring-first infrastructure with measured triggers; designs ARF-02's CI enforcement.",
+  "id": "infrastructure-design",
+  "number": 7,
+  "name": "Infrastructure",
+  "rung": "design",
+  "role": {
+    "system_prompt": "SYSTEM-PROMPT.md",
+    "script": "DESIGN-GUIDE.md",
+    "master_prompt": "../../prompts/master-prompt.md"
+  },
+  "consumes": [
+    "knowledge-system-design (approved)",
+    "workflow-engine-design (approved)",
+    "the foundation (repository structure, configuration, secrets, branch/release strategies)"
+  ],
+  "self_review": true,
+  "produces": {
+    "artifact": "infrastructure-design",
+    "template": "REPORT-TEMPLATE.md",
+    "output": "../../artifacts/infrastructure-design-<date>.md"
+  },
+  "exit_criteria": [
+    { "id": "fifteen-components-covered", "text": "All 15 components are designed, repositories through scalability strategy." },
+    { "id": "foundation-absorbed",        "text": "Foundation documents are absorbed by reference; nothing re-legislated." },
+    { "id": "triggers-declared",          "text": "Every deferred component has a measurable activation trigger and decision vehicle." },
+    { "id": "dr-committed",               "text": "Disaster recovery defines RPO/RTO targets, a runbook outline, and a test cadence." },
+    { "id": "serves-approved-workloads",  "text": "The design serves the event log, knowledge tiers, Worker Contract, and CI-enforced gates; divergences declared." },
+    { "id": "nothing-implemented",        "text": "Nothing was provisioned or implemented; the deliverable is design only." },
+    { "id": "report-generated",           "text": "The Infrastructure Design exists in artifacts/ and follows the template." }
+  ],
+  "gate": {
+    "requires_all_criteria": true,
+    "requires_approval": true,
+    "approver": "stakeholder"
+  },
+  "next": null
+}

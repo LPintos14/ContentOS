@@ -4,7 +4,7 @@
 **Designer:** Chief Software Architect (CTO)
 **Date:** 2026-07-11
 **Base documents:** [Workflow Engine](workflow-engine-design-2026-07-11.md) · [Worker System](worker-system-design-2026-07-11.md) (Approved) · the foundation (`docs/`, `decisions/`, `templates/`, `prompts/`) absorbed by reference
-**Status:** Draft
+**Status:** Approved
 
 ---
 
@@ -236,7 +236,7 @@ The closed loop, with owners and cadences:
 
 ### Sign-off
 - **Designer:** Chief Software Architect (CTO) · 2026-07-11
-- **Approved by:** _pending stakeholder_ · —
+- **Approved by:** Stakeholder (Liliana) · 2026-07-11
 
 > On approval, the §3 taxonomy becomes the knowledge map of record, and the Curator's
 > operating instructions derive from §§5–13 in the Implement rung.
