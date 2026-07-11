@@ -4,7 +4,7 @@
 **Designer:** Chief Software Architect
 **Date:** 2026-07-11
 **Base document:** [Organization Design](organization-design-2026-07-11.md) (Approved 2026-07-11)
-**Status:** Draft
+**Status:** Approved
 
 ---
 
@@ -200,7 +200,7 @@ Every category has exactly one owner; the CFO monitors all; the CEO approves tot
 
 ### Sign-off
 - **Designer:** Chief Software Architect · 2026-07-11
-- **Approved by:** _pending stakeholder_ · —
+- **Approved by:** Stakeholder (Liliana) · 2026-07-11
 
 > On approval, this document supersedes the affected sections of the base Organization
 > Design; the Knowledge layer indexes it as the current executive structure of record.

@@ -1,0 +1,37 @@
+{
+  "_doc": "Manifest for Phase 4 — Worker System. Build phase; opts into the Self-Review gate (ADR-0002). Designs every worker agent to agent-grade depth under the Worker Contract.",
+  "id": "worker-system-design",
+  "number": 4,
+  "name": "Worker System",
+  "rung": "design",
+  "role": {
+    "system_prompt": "SYSTEM-PROMPT.md",
+    "script": "DESIGN-GUIDE.md",
+    "master_prompt": "../../prompts/master-prompt.md"
+  },
+  "consumes": [
+    "organization-design (approved)",
+    "executive-management-design (approved)"
+  ],
+  "self_review": true,
+  "produces": {
+    "artifact": "worker-system-design",
+    "template": "REPORT-TEMPLATE.md",
+    "output": "../../artifacts/worker-system-design-<date>.md"
+  },
+  "exit_criteria": [
+    { "id": "coverage-complete",        "text": "Every Worker-layer role in the organization of record is designed or explicitly declared future with its trigger." },
+    { "id": "single-responsibility",    "text": "Every worker has exactly one responsibility, stated without 'and'." },
+    { "id": "twelve-attributes-complete", "text": "Every worker defines all 12 attributes with no placeholders." },
+    { "id": "failure-retry-typed",      "text": "Every worker's failure recovery and retry strategy are typed and idempotency-safe." },
+    { "id": "examples-and-tests",       "text": "Every worker has concrete examples and testable acceptance cases." },
+    { "id": "nothing-implemented",      "text": "Nothing was implemented; the deliverable is design only." },
+    { "id": "report-generated",         "text": "The Worker System Design exists in artifacts/ and follows the template." }
+  ],
+  "gate": {
+    "requires_all_criteria": true,
+    "requires_approval": true,
+    "approver": "stakeholder"
+  },
+  "next": null
+}

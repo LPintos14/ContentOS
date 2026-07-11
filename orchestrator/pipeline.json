@@ -47,6 +47,13 @@
       "rung": "design",
       "path": "../phases/phase-3-executive-management",
       "manifest": "phase.json"
+    },
+    {
+      "id": "worker-system-design",
+      "number": 4,
+      "rung": "design",
+      "path": "../phases/phase-4-worker-system",
+      "manifest": "phase.json"
     }
   ]
 }

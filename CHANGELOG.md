@@ -45,6 +45,13 @@ All notable changes to ContentOS are documented here. The format follows
   rights, budget ownership.
 - Current-of-record artifact index in `artifacts/README.md` (Self-Review finding SR3-1).
 - Remote established: private GitHub repository `LPintos14/ContentOS`.
+- Executive & Management Design **approved by the stakeholder 2026-07-11**.
+- Phase 4 (Worker System) module registered in the pipeline.
+- Worker System Design ([artifacts/](artifacts/worker-system-design-2026-07-11.md)): the
+  Worker Contract (stateless, engagement-scoped, idempotent, failure-typed, uniformly
+  logged) and four agent-grade worker specs (12 attributes each), plus three
+  declared-future workers with staffing triggers (REV-6) and the Technical Writer
+  re-scoped to engagement form (REV-7).
 
 ---
 
