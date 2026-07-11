@@ -11,15 +11,12 @@
     "_doc": "The Self-Review gate. Applied to any phase with 'self_review': true (the build phases, 1-8), on top of that phase's own exit_criteria, before it may advance. See prompts/self-review.md.",
     "prompt": "../prompts/self-review.md",
     "checks": [
-      { "id": "sr-priorities",             "text": "The 9 priorities were honored, in order, over implementation speed." },
-      { "id": "sr-sustainability",         "text": "Choices favor long-term sustainability, not short-term speed." },
-      { "id": "sr-assumptions",            "text": "Missing information was asked about or assumptions were explicitly stated." },
-      { "id": "sr-decisions-documented",   "text": "Every important decision is recorded as an ADR or CDR." },
-      { "id": "sr-single-responsibility",  "text": "Every component has a single responsibility." },
-      { "id": "sr-observable",             "text": "Every workflow is observable." },
-      { "id": "sr-retries",                "text": "Every automation supports retries." },
-      { "id": "sr-abstracted",             "text": "Every integration is abstracted behind a boundary." },
-      { "id": "sr-testable",               "text": "Every module is independently testable." }
+      { "id": "sr-critical-evaluation",     "text": "Every design decision of the phase was critically evaluated." },
+      { "id": "sr-lenses-applied",          "text": "All 16 self-review lenses were applied; each finding or clean pass is recorded." },
+      { "id": "sr-assumptions-challenged",  "text": "Every assumption was challenged, not just restated." },
+      { "id": "sr-better-design-proposed",  "text": "Wherever a better design exists, it was proposed and adopted or explicitly deferred." },
+      { "id": "sr-docs-updated",            "text": "Documentation was updated to reflect everything the review changed." },
+      { "id": "sr-production-quality",      "text": "The phase output reaches production quality; nothing advances on a promise to fix later." }
     ]
   },
   "phases": [

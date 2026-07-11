@@ -19,8 +19,11 @@ All notable changes to ContentOS are documented here. The format follows
 - Governing prompts (`prompts/`): the **Master Prompt** (Chief Software Architect role)
   loaded across all design/build phases, and the **Self-Review** gate run after phases 1–8.
 - Orchestrator enforcement of the Self-Review: phases with `self_review: true` must satisfy
-  all nine self-review checks (defined in `pipeline.json`) in addition to their own exit
+  every self-review check (defined once in `pipeline.json`) in addition to their own exit
   criteria before advancing.
+- Self-Review gate v2.0.0: aligned with the canonical 16-lens Chief Architect prompt
+  (critical evaluation, challenge assumptions, propose better designs, update docs,
+  production-quality bar), replacing the synthesized priorities-based checklist.
 - Phase 1 (Architecture Review) module — the first build phase under the Self-Review
   gate — registered in the pipeline after Strategic Discovery.
 - First Architecture Review Report
