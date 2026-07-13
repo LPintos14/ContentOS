@@ -16,6 +16,7 @@
 ```
 ContentOS/
 ├── README.md                 Project entry point (see readme-template.md)
+├── contentos.json            Instance manifest — this repo is instance #0 (SPEC-0003)
 ├── CONTRIBUTING.md           How to contribute
 ├── CHANGELOG.md              Human-facing history of notable changes
 ├── METHODOLOGY.md            The governing methodology (the ladder)

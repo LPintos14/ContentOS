@@ -9,6 +9,7 @@ no dependencies.
 | `test_pipeline_e2e.py` | End-to-end fixture pipeline: blocked gate → checks → approve → advance |
 | `test_checks.py` | The check battery catches seeded defects (broken link, bad manifest, drift, secret) and passes on the real repo |
 | `test_events.py` | Event sourcing (SPEC-0002): store roundtrip, reducer, golden replay (snapshot disposable), evidence enforcement, one-time legacy migration |
+| `test_instances.py` | Instance separation (SPEC-0003): init, side-by-side isolation, pin-mismatch warning, instance #0 backward compatibility |
 
 Run:
 

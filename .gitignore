@@ -1,5 +1,7 @@
 .DS_Store
-# Per-project orchestrator run state (see ARF-03: instance state, not framework source)
+# Derived snapshot caches — the event log is the truth (ADR-0004).
+# Instance caches live at the instance root; the pre-M3 orchestrator cache is kept ignored too.
+.state.json
 orchestrator/.state.json
 __pycache__/
 *.pyc

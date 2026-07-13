@@ -7,7 +7,7 @@
     "optimize", "scale", "automate", "autonomize"
   ],
   "state_file": ".state.json",
-  "events_file": "../logs/events/phase-gates.jsonl",
+  "events_file": "logs/events/phase-gates.jsonl",
   "self_review": {
     "_doc": "The Self-Review gate. Applied to any phase with 'self_review': true (the build phases, 1-8), on top of that phase's own exit_criteria, before it may advance. See prompts/self-review.md.",
     "prompt": "../prompts/self-review.md",

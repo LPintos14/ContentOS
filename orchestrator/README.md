@@ -69,6 +69,14 @@ replayed from the log on every run. Deleting the snapshot cache changes nothing.
 legacy `.state.json` from before M2 is imported automatically as a single `migration`
 event on first use — no manual steps.
 
+## Instances (SPEC-0003)
+
+One framework serves many projects. `contentos.py init <path> --project <name>` creates
+an instance (manifest, event log, artifacts, git repo); `CONTENTOS_PROJECT_ROOT` selects
+which instance commands operate on (default: this repo — instance #0). Instances pin a
+framework version; `status` warns on pin/runtime mismatch (ADR-0005). Full walkthrough:
+[Using ContentOS on a project](../docs/guides/using-contentos-on-a-project.md).
+
 ## The Self-Review gate
 
 Build phases (1 onward) opt in with `"self_review": true` in their `phase.json`. When they do,
