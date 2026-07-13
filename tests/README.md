@@ -8,6 +8,7 @@ no dependencies.
 | `test_gates.py` | Orchestrator gate logic (unit): criteria, self-review inheritance, approval |
 | `test_pipeline_e2e.py` | End-to-end fixture pipeline: blocked gate → checks → approve → advance |
 | `test_checks.py` | The check battery catches seeded defects (broken link, bad manifest, drift, secret) and passes on the real repo |
+| `test_events.py` | Event sourcing (SPEC-0002): store roundtrip, reducer, golden replay (snapshot disposable), evidence enforcement, one-time legacy migration |
 
 Run:
 

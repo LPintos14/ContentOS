@@ -111,6 +111,16 @@ All notable changes to ContentOS are documented here. The format follows
   ratifying GitHub as the consolidated platform (closes OQ-3; ARF-02 and ARF-06 now
   machine-enforced).
 
+- **Milestone M2 — Event-Sourced Orchestrator Core**
+  ([SPEC-0002](specs/SPEC-0002-event-sourced-core.md),
+  [ADR-0004](docs/decisions/adr/0004-event-log-storage-and-interface.md)): the
+  orchestrator's truth is now an append-only event log (`logs/events/`, committed —
+  resolves FA-08) behind the published `EventStore` interface (REV-11a); every command
+  records actor, timestamp, and cause; self-review checks require `--evidence` (ARF-04);
+  state is replay-derived with the snapshot demoted to cache (REV-8, ARF-05); module
+  split `gates`/`core`/`eventstore`/CLI (ARF-09); legacy state auto-migrates as a single
+  recorded event.
+
 ### Changed
 - Self-Review gate v2.0.1: scope wording generalized from "phases 1–8" to all build
   phases (five living documents updated; audit finding FA-03).

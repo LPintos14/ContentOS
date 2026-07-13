@@ -1,92 +1,95 @@
 #!/usr/bin/env python3
-"""ContentOS orchestrator — a minimal state machine over the phase pipeline.
+"""ContentOS orchestrator — event-sourced gate keeper for the phase pipeline.
 
-It does not run the AI for you. It does the thing an autonomous workflow needs:
-tracks where a project is, enforces each phase's exit gate, and refuses to advance
-until the current rung is genuinely satisfied.
+Every state-changing command appends an event (actor, timestamp, cause, evidence) to
+the append-only log; current state is derived by replay (the log wins — the snapshot
+file is a non-authoritative cache). See ADR-0004 and SPEC-0002.
 
 Zero dependencies — standard library only. Runs on any Python 3.
 
 Usage:
-    python contentos.py status              Show the current phase and its gate.
-    python contentos.py check <criterion>   Mark an exit criterion satisfied.
-    python contentos.py uncheck <criterion> Un-mark an exit criterion.
-    python contentos.py approve             Record stakeholder approval of the artifact.
-    python contentos.py advance             Move to the next phase (only if the gate passes).
+    python contentos.py status                         Show the current phase and gate.
+    python contentos.py check <id> [--evidence <ref>]  Mark a criterion satisfied.
+                                                       Evidence REQUIRED for self-review
+                                                       checks (sr-*), optional otherwise.
+    python contentos.py uncheck <id>                   Un-mark a criterion.
+    python contentos.py approve                        Record stakeholder approval.
+    python contentos.py advance                        Move to the next phase (gate must pass).
+
+Configuration:
+    CONTENTOS_ACTOR   Actor recorded on events (default: OS user). Target format per
+                      ER-04: org/project/role/instance — plain names accepted today.
+    Event log path:   pipeline.json -> "events_file" (relative to this directory).
 """
+import getpass
 import json
+import os
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import core     # noqa: E402
+import gates    # noqa: E402
+from eventstore import JsonlEventStore  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 PIPELINE = ROOT / "pipeline.json"
 
 
-def load_json(path):
-    return json.loads(Path(path).read_text())
-
-
 def load_pipeline():
-    return load_json(PIPELINE)
+    return json.loads(PIPELINE.read_text())
 
 
-def state_path(pipeline):
-    return ROOT / pipeline.get("state_file", ".state.json")
+def actor():
+    return os.environ.get("CONTENTOS_ACTOR") or getpass.getuser()
 
 
-def load_state(pipeline):
-    p = state_path(pipeline)
-    if p.exists():
-        return json.loads(p.read_text())
-    # Fresh run: start at the first phase.
-    return {"current": pipeline["phases"][0]["id"], "phases": {}}
+def open_store(pipeline):
+    rel = pipeline.get("events_file", "../logs/events/phase-gates.jsonl")
+    return JsonlEventStore((ROOT / rel).resolve())
 
 
-def save_state(pipeline, state):
-    state_path(pipeline).write_text(json.dumps(state, indent=2) + "\n")
+def migrate_if_needed(store, pipeline):
+    """Import a legacy snapshot as a single migration event (SPEC-0002 FR-7)."""
+    if store.exists():
+        return
+    legacy = ROOT / pipeline.get("state_file", ".state.json")
+    if legacy.exists():
+        snapshot = json.loads(legacy.read_text())
+        store.append({
+            "kind": "migration", "actor": actor(),
+            "cause": "import of legacy snapshot .state.json (pre-event-log state)",
+            "state": snapshot,
+        })
+
+
+def current_state(store, pipeline):
+    return core.derive_state(pipeline, store.replay())
+
+
+def write_cache(pipeline, state):
+    """Non-authoritative snapshot for human inspection. Never read as truth."""
+    cache = ROOT / pipeline.get("state_file", ".state.json")
+    cache.write_text(json.dumps(state, indent=2) + "\n")
 
 
 def current_entry(pipeline, state):
-    cur = state["current"]
     for entry in pipeline["phases"]:
-        if entry["id"] == cur:
+        if entry["id"] == state["current"]:
             return entry
-    sys.exit(f"Unknown phase in state: {cur}")
+    sys.exit(f"Unknown phase in state: {state['current']}")
 
 
 def load_manifest(entry):
-    return load_json(ROOT / entry["path"] / entry["manifest"])
+    return json.loads((ROOT / entry["path"] / entry["manifest"]).read_text())
 
 
 def phase_state(state, phase_id):
-    return state["phases"].setdefault(phase_id, {"checked": [], "approved": False})
+    return state["phases"].get(phase_id, {"checked": [], "approved": False})
 
 
-def review_checks(pipeline, manifest):
-    """The Self-Review checks that apply to this phase (empty unless self_review is on)."""
-    if not manifest.get("self_review"):
-        return []
-    return pipeline.get("self_review", {}).get("checks", [])
-
-
-def required_criteria(pipeline, manifest):
-    """Every criterion this phase must satisfy: its own exit criteria plus, when the phase
-    opts in, the shared Self-Review checks."""
-    return list(manifest.get("exit_criteria", [])) + review_checks(pipeline, manifest)
-
-
-def gate_passes(pipeline, manifest, ps):
-    gate = manifest.get("gate", {})
-    checked = set(ps["checked"])
-    exit_ids = {c["id"] for c in manifest.get("exit_criteria", [])}
-    review_ids = {c["id"] for c in review_checks(pipeline, manifest)}
-    criteria_ok = (not gate.get("requires_all_criteria")) or exit_ids <= checked
-    review_ok = review_ids <= checked  # self-review is mandatory whenever it applies
-    approval_ok = (not gate.get("requires_approval")) or ps["approved"]
-    return criteria_ok and review_ok and approval_ok
-
-
-def cmd_status(pipeline, state):
+def cmd_status(pipeline, store):
+    state = current_state(store, pipeline)
     entry = current_entry(pipeline, state)
     manifest = load_manifest(entry)
     ps = phase_state(state, entry["id"])
@@ -96,7 +99,7 @@ def cmd_status(pipeline, state):
     for c in manifest.get("exit_criteria", []):
         mark = "x" if c["id"] in ps["checked"] else " "
         print(f"  [{mark}] {c['id']}: {c['text']}")
-    review = review_checks(pipeline, manifest)
+    review = gates.review_checks(pipeline, manifest)
     if review:
         print("\nSelf-Review gate (prompts/self-review.md):")
         for c in review:
@@ -106,61 +109,99 @@ def cmd_status(pipeline, state):
     if gate.get("requires_approval"):
         mark = "x" if ps["approved"] else " "
         print(f"\n  [{mark}] approval by {gate.get('approver', 'stakeholder')}")
-    print(f"\nGate: {'PASSES — ready to advance' if gate_passes(pipeline, manifest, ps) else 'BLOCKED'}\n")
+    verdict = "PASSES — ready to advance" if gates.gate_passes(pipeline, manifest, ps) else "BLOCKED"
+    print(f"\nGate: {verdict}\n")
 
 
-def cmd_check(pipeline, state, criterion, value=True):
+def cmd_check(pipeline, store, criterion, evidence, value=True):
+    state = current_state(store, pipeline)
     entry = current_entry(pipeline, state)
     manifest = load_manifest(entry)
-    valid = {c["id"] for c in required_criteria(pipeline, manifest)}
+    valid = {c["id"] for c in gates.required_criteria(pipeline, manifest)}
     if criterion not in valid:
         sys.exit(f"Unknown criterion '{criterion}'. Valid: {', '.join(sorted(valid))}")
-    ps = phase_state(state, entry["id"])
-    checked = set(ps["checked"])
-    checked.add(criterion) if value else checked.discard(criterion)
-    ps["checked"] = sorted(checked)
-    save_state(pipeline, state)
-    print(f"{'Checked' if value else 'Unchecked'}: {criterion}")
+    if value and criterion in gates.review_check_ids(pipeline, manifest) and not evidence:
+        sys.exit(f"Self-review check '{criterion}' requires --evidence <ref> "
+                 "(a path, URL, or record that satisfies it). See ARF-04.")
+    event = {
+        "kind": "check" if value else "uncheck", "actor": actor(),
+        "phase": entry["id"], "criterion": criterion,
+        "cause": f"criterion {'satisfied' if value else 'withdrawn'} via CLI",
+    }
+    if evidence:
+        event["evidence"] = evidence
+    store.append(event)
+    write_cache(pipeline, current_state(store, pipeline))
+    print(f"{'Checked' if value else 'Unchecked'}: {criterion}"
+          + (f" (evidence: {evidence})" if evidence else ""))
 
 
-def cmd_approve(pipeline, state):
+def cmd_approve(pipeline, store):
+    state = current_state(store, pipeline)
     entry = current_entry(pipeline, state)
-    phase_state(state, entry["id"])["approved"] = True
-    save_state(pipeline, state)
+    store.append({
+        "kind": "approve", "actor": actor(), "phase": entry["id"],
+        "cause": "stakeholder approval recorded via CLI",
+    })
+    write_cache(pipeline, current_state(store, pipeline))
     print(f"Approval recorded for phase '{entry['id']}'.")
 
 
-def cmd_advance(pipeline, state):
+def cmd_advance(pipeline, store):
+    state = current_state(store, pipeline)
     entry = current_entry(pipeline, state)
     manifest = load_manifest(entry)
     ps = phase_state(state, entry["id"])
-    if not gate_passes(pipeline, manifest, ps):
+    if not gates.gate_passes(pipeline, manifest, ps):
         sys.exit("Gate BLOCKED — cannot advance. Run 'status' to see what's missing.")
     idx = next(i for i, e in enumerate(pipeline["phases"]) if e["id"] == entry["id"])
     if idx + 1 >= len(pipeline["phases"]):
         print("This is the last registered phase. Nothing to advance to yet.")
         return
     nxt = pipeline["phases"][idx + 1]["id"]
-    state["current"] = nxt
-    save_state(pipeline, state)
+    store.append({
+        "kind": "advance", "actor": actor(),
+        "from": entry["id"], "to": nxt,
+        "cause": "gate passed: all criteria, self-review, and approval satisfied",
+    })
+    write_cache(pipeline, current_state(store, pipeline))
     print(f"Advanced: {entry['id']} -> {nxt}")
+
+
+def parse_check_args(args):
+    """check <id> [--evidence <ref>] -> (criterion, evidence) or None."""
+    criterion, evidence = None, None
+    rest = list(args)
+    while rest:
+        token = rest.pop(0)
+        if token == "--evidence":
+            if not rest:
+                return None
+            evidence = rest.pop(0)
+        elif criterion is None:
+            criterion = token
+        else:
+            return None
+    return (criterion, evidence) if criterion else None
 
 
 def main():
     pipeline = load_pipeline()
-    state = load_state(pipeline)
+    store = open_store(pipeline)
+    migrate_if_needed(store, pipeline)
     args = sys.argv[1:]
     cmd = args[0] if args else "status"
     if cmd == "status":
-        cmd_status(pipeline, state)
-    elif cmd == "check" and len(args) == 2:
-        cmd_check(pipeline, state, args[1], True)
+        cmd_status(pipeline, store)
+    elif cmd == "check" and parse_check_args(args[1:]):
+        criterion, evidence = parse_check_args(args[1:])
+        cmd_check(pipeline, store, criterion, evidence, True)
     elif cmd == "uncheck" and len(args) == 2:
-        cmd_check(pipeline, state, args[1], False)
+        cmd_check(pipeline, store, args[1], None, False)
     elif cmd == "approve":
-        cmd_approve(pipeline, state)
+        cmd_approve(pipeline, store)
     elif cmd == "advance":
-        cmd_advance(pipeline, state)
+        cmd_advance(pipeline, store)
     else:
         sys.exit(__doc__)
 

@@ -34,6 +34,9 @@ ContentOS/
 │
 ├── orchestrator/             The pipeline runner and manifests
 │
+├── logs/                     Append-only event streams — the orchestrator's system of
+│                             record (ADR-0004). Committed.
+│
 ├── artifacts/                Generated phase deliverables (reports, specs) per project
 │
 ├── specs/                    Approved specifications (from spec-template.md)
