@@ -103,6 +103,14 @@ All notable changes to ContentOS are documented here. The format follows
   three new growth triggers); **verdict: production-level architecture reached** — the
   Implement rung's five load-bearing abstractions named.
 
+- **Milestone M1 — Automated Gates** ([SPEC-0001](specs/SPEC-0001-automated-gates.md)):
+  committed check battery (`scripts/`: links, manifest contract, criteria drift,
+  secrets), the published `phase.json` JSON Schema as the plugin contract
+  (REV-11b), orchestrator unit + end-to-end + canary test suite (`tests/`), GitHub
+  Actions CI on every push/PR, and [ADR-0003](docs/decisions/adr/0003-github-as-consolidated-platform.md)
+  ratifying GitHub as the consolidated platform (closes OQ-3; ARF-02 and ARF-06 now
+  machine-enforced).
+
 ### Changed
 - Self-Review gate v2.0.1: scope wording generalized from "phases 1–8" to all build
   phases (five living documents updated; audit finding FA-03).
