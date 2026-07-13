@@ -4,7 +4,7 @@
 **Designer:** Chief Software Architect (CTO)
 **Date:** 2026-07-11
 **Base documents:** [Knowledge System](knowledge-system-design-2026-07-11.md) · [Workflow Engine](workflow-engine-design-2026-07-11.md) (Approved) · foundation docs (repository structure, configuration, secrets, branch/release) absorbed by reference
-**Status:** Draft
+**Status:** Approved
 
 ---
 
@@ -232,7 +232,7 @@ the growth plan is a standing agenda item, not a document that ages.
 
 ### Sign-off
 - **Designer:** Chief Software Architect (CTO) · 2026-07-11
-- **Approved by:** _pending stakeholder_ · —
+- **Approved by:** Stakeholder (Liliana) · 2026-07-11
 
 > On approval, the designed-now components become the Implement rung's first
 > infrastructure SPECs (ARF-02 leading), and §17 becomes the standing growth plan.

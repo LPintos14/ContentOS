@@ -46,7 +46,8 @@ is where artifacts start to appear.
 | **5** | [Workflow Engine](phases/phase-5-workflow-engine/) | Design | Workflow Engine Design |
 | **6** | [Knowledge System](phases/phase-6-knowledge-system/) | Design | Knowledge System Design |
 | **7** | [Infrastructure](phases/phase-7-infrastructure/) | Design | Infrastructure Design |
-| … | *(future phases plug in here)* | … | … |
+| **8** | [Roadmap](phases/phase-8-roadmap/) | Document | Implementation Roadmap |
+| … | *(the Implement rung begins here: milestones become SPECs)* | … | … |
 
 Each phase lives in `phases/<phase-folder>/` and is fully self-contained:
 

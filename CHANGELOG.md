@@ -75,6 +75,15 @@ All notable changes to ContentOS are documented here. The format follows
   boundary (REV-10, resolving ARF-03 at design level); CI check table enforcing every
   documented quality gate (ARF-02 design); RPO ≤ one push / RTO ≤ 1 h disaster recovery
   with quarterly tests; the consolidated scalability trigger table as standing growth plan.
+  **Approved by the stakeholder 2026-07-11.**
+- Phase 8 (Roadmap) module registered in the pipeline — the design cycle's final phase
+  (Document rung).
+- Implementation Roadmap
+  ([artifacts/](artifacts/implementation-roadmap-2026-07-11.md)): eight independently
+  deployable milestones (M1 automated gates → M8 governance closeout) with per-milestone
+  acceptance criteria, rollback procedures, difficulty, dependency DAG, and risks; full
+  traceability closeout — 38/38 accumulated items assigned, deferred with owner+trigger,
+  or done.
 
 ---
 

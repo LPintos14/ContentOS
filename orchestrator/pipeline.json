@@ -75,6 +75,13 @@
       "rung": "design",
       "path": "../phases/phase-7-infrastructure",
       "manifest": "phase.json"
+    },
+    {
+      "id": "implementation-roadmap",
+      "number": 8,
+      "rung": "document",
+      "path": "../phases/phase-8-roadmap",
+      "manifest": "phase.json"
     }
   ]
 }

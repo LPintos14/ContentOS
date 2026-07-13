@@ -1,0 +1,37 @@
+{
+  "_doc": "Manifest for Phase 8 — Roadmap. Last build phase of the design cycle (Document rung); opts into the Self-Review gate (ADR-0002). Converts approved designs into deployable milestones with full traceability closeout.",
+  "id": "implementation-roadmap",
+  "number": 8,
+  "name": "Roadmap",
+  "rung": "document",
+  "role": {
+    "system_prompt": "SYSTEM-PROMPT.md",
+    "script": "DESIGN-GUIDE.md",
+    "master_prompt": "../../prompts/master-prompt.md"
+  },
+  "consumes": [
+    "all approved designs (phases 1-7)",
+    "every open ARF, REV, and OQ accumulated across the artifacts"
+  ],
+  "self_review": true,
+  "produces": {
+    "artifact": "implementation-roadmap",
+    "template": "REPORT-TEMPLATE.md",
+    "output": "../../artifacts/implementation-roadmap-<date>.md"
+  },
+  "exit_criteria": [
+    { "id": "milestones-cover-designs",   "text": "Milestones cover everything the approved designs require for the Implement rung." },
+    { "id": "independently-deployable",   "text": "Every milestone is independently deployable and independently testable." },
+    { "id": "rollback-and-acceptance",    "text": "Every milestone includes documentation scope, a rollback procedure, and verifiable acceptance criteria." },
+    { "id": "estimates-complete",         "text": "Every milestone estimates difficulty, dependencies, and named risks; order is a topological sort of the DAG." },
+    { "id": "traceability-closed",        "text": "Every open ARF/REV/OQ maps to a milestone, an explicit deferral with owner and trigger, or a done reference." },
+    { "id": "nothing-implemented",        "text": "Nothing was implemented; the deliverable is a plan." },
+    { "id": "report-generated",           "text": "The Implementation Roadmap exists in artifacts/ and follows the template." }
+  ],
+  "gate": {
+    "requires_all_criteria": true,
+    "requires_approval": true,
+    "approver": "stakeholder"
+  },
+  "next": null
+}
