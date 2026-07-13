@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/LPintos14/ContentOS/orchestrator/schemas/phase.schema.json",
+  "title": "ContentOS phase manifest",
+  "description": "The plugin contract for a ContentOS phase (REV-11b). Version 1.0.0 — breaking changes to this schema are a MAJOR framework version.",
+  "type": "object",
+  "required": ["id", "number", "name", "rung", "exit_criteria", "gate"],
+  "properties": {
+    "_doc": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "number": { "type": "integer" },
+    "name": { "type": "string", "minLength": 1 },
+    "rung": {
+      "type": "string",
+      "enum": ["think", "design", "document", "implement", "optimize", "scale", "automate", "autonomize"]
+    },
+    "role": {
+      "type": "object",
+      "properties": {
+        "system_prompt": { "type": "string" },
+        "script": { "type": "string" },
+        "master_prompt": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "consumes": { "type": "array", "items": { "type": "string" } },
+    "self_review": { "type": "boolean" },
+    "produces": {
+      "type": "object",
+      "required": ["artifact"],
+      "properties": {
+        "artifact": { "type": "string" },
+        "template": { "type": "string" },
+        "output": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "exit_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "text"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "text": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "gate": {
+      "type": "object",
+      "required": ["requires_all_criteria", "requires_approval"],
+      "properties": {
+        "requires_all_criteria": { "type": "boolean" },
+        "requires_approval": { "type": "boolean" },
+        "approver": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "next": { "type": ["string", "null"] }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,20 @@
+# ContentOS CI — the quality gates' muscle (SPEC-0001 / M1, closing ARF-02).
+# Every check here maps to a documented gate; see docs/foundation/quality-standards.md.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check battery (links, manifests, drift, secrets)
+        run: python3 scripts/run_checks.py
+
+      - name: Orchestrator and check tests
+        run: python3 -m unittest discover -s tests -v

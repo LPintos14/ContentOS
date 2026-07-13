@@ -21,6 +21,23 @@ by CI, not by goodwill.
 | **Reviewed** | Approved per the [review process](review-process.md). |
 | **Traceable** | Linked to a SPEC, ADR/CDR, or issue. |
 
+## CI check mapping
+
+Each documented gate maps to a named, committed check (SPEC-0001 / M1). A gate without
+a check is a documented wish; adding a gate means adding its check in the same change.
+
+| Gate | Check | Where |
+|------|-------|-------|
+| Documentation integrity | `check-links` | `scripts/check_links.py` |
+| Orchestrator/manifest trust (plugin contract) | `validate-manifests` | `scripts/validate_manifests.py` + `orchestrator/schemas/phase.schema.json` |
+| One source of truth (ARF-06) | `check-drift` | `scripts/check_drift.py` |
+| No secrets committed | `check-secrets` | `scripts/check_secrets.py` |
+| Gate logic itself | orchestrator tests | `tests/` |
+| All of the above on every change | `ci` workflow | `.github/workflows/ci.yml` |
+
+Code-era gates (format, lint, types, coverage) join this table when the first product
+code lands, per their milestones.
+
 ## Coverage
 
 - **Baseline:** 80% line coverage on new and changed code.

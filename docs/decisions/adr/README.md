@@ -25,3 +25,4 @@ cross-cutting pattern, a significant dependency.
 |-----|-------|--------|------|
 | [0001](0001-documentation-first-foundation.md) | Documentation-first enterprise foundation | Accepted | 2026-07-11 |
 | [0002](0002-governing-prompts-and-self-review-gate.md) | Governing prompts as first-class artifacts and the Self-Review gate | Accepted | 2026-07-11 |
+| [0003](0003-github-as-consolidated-platform.md) | GitHub as the consolidated platform | Accepted | 2026-07-11 |
