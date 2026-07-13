@@ -1,10 +1,10 @@
-"""Unit tests for the orchestrator's gate logic (SPEC-0001 FR-6)."""
+"""Unit tests for the orchestrator's gate logic (SPEC-0001 FR-6; module split per SPEC-0002 FR-3)."""
 import sys
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "orchestrator"))
-import contentos  # noqa: E402
+import gates as contentos  # noqa: E402  (gate logic lives in gates.py since M2)
 
 PIPELINE = {
     "self_review": {

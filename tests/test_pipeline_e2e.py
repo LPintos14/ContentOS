@@ -13,9 +13,11 @@ REPO = Path(__file__).resolve().parent.parent
 
 def make_fixture(root: Path):
     (root / "phases" / "one").mkdir(parents=True)
-    shutil.copy(REPO / "orchestrator" / "contentos.py", root / "contentos.py")
+    for module in ("contentos.py", "gates.py", "core.py", "eventstore.py"):
+        shutil.copy(REPO / "orchestrator" / module, root / module)
     (root / "pipeline.json").write_text(json.dumps({
         "version": 1, "name": "fixture", "state_file": ".state.json",
+        "events_file": "events.jsonl",
         "self_review": {"checks": [{"id": "sr-x", "text": "shared"}]},
         "phases": [
             {"id": "one", "number": 1, "rung": "design",
@@ -60,7 +62,10 @@ class PipelineEndToEnd(unittest.TestCase):
         self.cli("approve")
         self.assertEqual(self.cli("advance").returncode, 1)  # self-review still missing
 
-        self.cli("check", "sr-x")
+        no_evidence = self.cli("check", "sr-x")
+        self.assertEqual(no_evidence.returncode, 1)          # sr checks demand evidence
+
+        self.cli("check", "sr-x", "--evidence", "review-record.md")
         out = self.cli("status").stdout
         self.assertIn("PASSES", out)
 
