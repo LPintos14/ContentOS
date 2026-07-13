@@ -15,6 +15,7 @@ Prompts are production artifacts: versioned, reviewed, and tested per the
 | [master-prompt.md](master-prompt.md) | The **Chief Software Architect** identity loaded for every design and build phase. The standing constitution for how the AI thinks. |
 | [self-review.md](self-review.md) | The **Self-Review gate** run after every build phase *before* advancing. Enforced by the [orchestrator](../orchestrator/README.md). |
 | [final-review.md](final-review.md) | The **Final Enterprise Review** — run once, after the Final Audit and before implementation, at 1000× scale assumptions. |
+| [implementation-gate.md](implementation-gate.md) | The **Implementation Gate** — in force for the whole Implement rung: one milestone at a time, ten completeness checks, approval before the next. |
 
 ## How they fit together
 
