@@ -28,8 +28,10 @@ phase produces (e.g. the Strategic Discovery Report, the Architecture Review Rep
 | [Self-Review Record — Phase 6](self-review-phase-6-2026-07-11.md) | 6 (gate) | Final | — |
 | [Infrastructure Design](infrastructure-design-2026-07-11.md) | 7 | Approved | — |
 | [Self-Review Record — Phase 7](self-review-phase-7-2026-07-11.md) | 7 (gate) | Final | — |
-| [Implementation Roadmap](implementation-roadmap-2026-07-11.md) | 8 | Draft | — |
+| [Implementation Roadmap](implementation-roadmap-2026-07-11.md) | 8 | Approved | — |
 | [Self-Review Record — Phase 8](self-review-phase-8-2026-07-11.md) | 8 (gate) | Final | — |
+| [Final Audit Report](final-audit-report-2026-07-11.md) | 9 | Draft | — |
+| [Self-Review Record — Phase 9](self-review-phase-9-2026-07-11.md) | 9 (gate) | Final | — |
 | [Self-Review Record — Phase 3](self-review-phase-3-2026-07-11.md) | 3 (gate) | Final | — |
 
 Maintained by the Knowledge Curator role; updated in the same change as any new or

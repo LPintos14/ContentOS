@@ -47,7 +47,8 @@ is where artifacts start to appear.
 | **6** | [Knowledge System](phases/phase-6-knowledge-system/) | Design | Knowledge System Design |
 | **7** | [Infrastructure](phases/phase-7-infrastructure/) | Design | Infrastructure Design |
 | **8** | [Roadmap](phases/phase-8-roadmap/) | Document | Implementation Roadmap |
-| … | *(the Implement rung begins here: milestones become SPECs)* | … | … |
+| **9** | [Final Audit](phases/phase-9-final-audit/) | Document | Final Audit Report |
+| … | *(the Implement rung begins here: a passing audit opens it; milestones become SPECs)* | … | … |
 
 Each phase lives in `phases/<phase-folder>/` and is fully self-contained:
 

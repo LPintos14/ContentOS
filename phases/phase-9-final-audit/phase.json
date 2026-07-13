@@ -1,0 +1,37 @@
+{
+  "_doc": "Manifest for Phase 9 — Final Audit. The last gate before the Implement rung; opts into the Self-Review gate (ADR-0002). Audits 11 areas, fixes documentation defects in-phase, renders an explicit verdict.",
+  "id": "final-audit",
+  "number": 9,
+  "name": "Final Audit",
+  "rung": "document",
+  "role": {
+    "system_prompt": "SYSTEM-PROMPT.md",
+    "script": "AUDIT-GUIDE.md",
+    "master_prompt": "../../prompts/master-prompt.md"
+  },
+  "consumes": [
+    "every approved artifact (phases 1-8)",
+    "the complete repository as of the audit commit"
+  ],
+  "self_review": true,
+  "produces": {
+    "artifact": "final-audit-report",
+    "template": "REPORT-TEMPLATE.md",
+    "output": "../../artifacts/final-audit-report-<date>.md"
+  },
+  "exit_criteria": [
+    { "id": "eleven-areas-audited",   "text": "All 11 areas were audited with evidence; clean passes are justified." },
+    { "id": "findings-categorized",   "text": "Findings are recorded across the five hunt categories with evidence and resolution class." },
+    { "id": "docs-fixed-in-phase",    "text": "Every documentation defect found was fixed in this phase's change." },
+    { "id": "findings-traced",        "text": "Every non-documentation finding traces to the roadmap, a ticket, or a recorded accepted exception." },
+    { "id": "verdict-rendered",       "text": "An explicit verdict (pass / pass-with-conditions / fail) is rendered with the mandated first step." },
+    { "id": "nothing-implemented",    "text": "Nothing was implemented beyond documentation updates." },
+    { "id": "report-generated",       "text": "The Final Audit Report exists in artifacts/ and follows the template." }
+  ],
+  "gate": {
+    "requires_all_criteria": true,
+    "requires_approval": true,
+    "approver": "stakeholder"
+  },
+  "next": null
+}

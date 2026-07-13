@@ -59,7 +59,7 @@ skipping rungs.
 
 ## The Self-Review gate
 
-Build phases (1–8) opt in with `"self_review": true` in their `phase.json`. When they do,
+Build phases (1 onward) opt in with `"self_review": true` in their `phase.json`. When they do,
 the runner appends the shared [Self-Review](../prompts/self-review.md) checks (defined once
 in `pipeline.json` → `self_review.checks`) to that phase's gate. The phase cannot advance
 until **both** its own exit criteria **and** every self-review check is satisfied.

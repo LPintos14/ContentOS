@@ -83,7 +83,18 @@ All notable changes to ContentOS are documented here. The format follows
   deployable milestones (M1 automated gates → M8 governance closeout) with per-milestone
   acceptance criteria, rollback procedures, difficulty, dependency DAG, and risks; full
   traceability closeout — 38/38 accumulated items assigned, deferred with owner+trigger,
-  or done.
+  or done. **Approved by the stakeholder 2026-07-11.**
+- Phase 9 (Final Audit) module registered in the pipeline — the last gate before the
+  Implement rung.
+- Final Audit Report ([artifacts/](artifacts/final-audit-report-2026-07-11.md)):
+  11 areas audited with mechanical evidence; 8 findings (FA-01..08), all with resolution
+  classes; two recorded accepted exceptions with owners and expiries (unprotected `main`
+  until M1; local-only phase state until M2); five documentation defects fixed in-phase.
+  **Verdict: PASS WITH CONDITIONS — implementation must begin with M1.**
+
+### Changed
+- Self-Review gate v2.0.1: scope wording generalized from "phases 1–8" to all build
+  phases (five living documents updated; audit finding FA-03).
 
 ---
 

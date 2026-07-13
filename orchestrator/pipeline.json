@@ -82,6 +82,13 @@
       "rung": "document",
       "path": "../phases/phase-8-roadmap",
       "manifest": "phase.json"
+    },
+    {
+      "id": "final-audit",
+      "number": 9,
+      "rung": "document",
+      "path": "../phases/phase-9-final-audit",
+      "manifest": "phase.json"
     }
   ]
 }

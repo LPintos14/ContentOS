@@ -4,7 +4,7 @@
 **Planner:** Chief Software Architect (CTO)
 **Date:** 2026-07-11
 **Base documents:** All approved designs, phases 1–7 (architecture review, organization, executives, workers, engine, knowledge, infrastructure)
-**Status:** Draft
+**Status:** Approved
 
 ---
 
@@ -197,7 +197,7 @@ implementation follow the engine's escalation paths into ADRs/CDRs.
 
 ### Sign-off
 - **Planner:** Chief Software Architect (CTO) · 2026-07-11
-- **Approved by:** _pending stakeholder_ · —
+- **Approved by:** Stakeholder (Liliana) · 2026-07-11
 
 > Approval of this roadmap authorizes the **Implement rung**: each milestone becomes
 > SPECs and engagements under the Workflow Engine's rules, in the order planned here.

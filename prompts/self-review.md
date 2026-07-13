@@ -1,16 +1,16 @@
 # Self-Review Gate
 
-> Run **after every build phase (1–8)**, *before* advancing to the next. It is not advice —
+> Run **after every build phase (1 onward)**, *before* advancing to the next. It is not advice —
 > it is a hard gate. The [orchestrator](../orchestrator/README.md) will not let a phase with
 > `self_review: true` advance until every check below is satisfied.
 
 | Field | Value |
 |-------|-------|
 | **ID** | `PROMPT-gate-self-review` |
-| **Version** | `2.0.0` |
+| **Version** | `2.0.1` |
 | **Owner** | Architecture |
 | **Status** | Active |
-| **Applies to** | Phases 1–8 (Design → Autonomize) |
+| **Applies to** | All build phases (1 onward; any phase with `self_review: true`) |
 | **Related** | [master-prompt.md](master-prompt.md), [quality-standards.md](../docs/foundation/quality-standards.md) |
 
 ---
@@ -101,6 +101,8 @@ single responsibility; "missing governance" covers undocumented decisions).
 
 ## Changelog
 
+- `2.0.1` — scope wording updated from "phases 1–8" to all build phases (Phase 9, the
+  Final Audit, also runs under this gate); no check changes.
 - `2.0.0` — replaced the synthesized priorities-based checklist with the canonical
   16-lens Chief Architect self-review, including the propose-better-design and
   update-docs loop and the production-quality bar. Check IDs changed accordingly.
