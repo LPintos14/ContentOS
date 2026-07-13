@@ -92,6 +92,17 @@ All notable changes to ContentOS are documented here. The format follows
   until M1; local-only phase state until M2); five documentation defects fixed in-phase.
   **Verdict: PASS WITH CONDITIONS — implementation must begin with M1.**
 
+- Third governing prompt: the **Final Enterprise Review**
+  ([prompts/final-review.md](prompts/final-review.md)) — run once between the design
+  cycle and implementation, at seven enterprise-scale assumptions; registered as
+  Phase 10 (Enterprise Readiness Review) in the pipeline.
+- Enterprise Architecture Review
+  ([artifacts/](artifacts/enterprise-architecture-review-2026-07-11.md)): nine findings
+  (ER-01..09), zero redesign-class; four recommendation amendments (REV-11a–d: event-store
+  interface in M2, published manifest schema in M1, widened identity + eval tiering in M5,
+  three new growth triggers); **verdict: production-level architecture reached** — the
+  Implement rung's five load-bearing abstractions named.
+
 ### Changed
 - Self-Review gate v2.0.1: scope wording generalized from "phases 1–8" to all build
   phases (five living documents updated; audit finding FA-03).

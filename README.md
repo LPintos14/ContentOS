@@ -48,7 +48,8 @@ is where artifacts start to appear.
 | **7** | [Infrastructure](phases/phase-7-infrastructure/) | Design | Infrastructure Design |
 | **8** | [Roadmap](phases/phase-8-roadmap/) | Document | Implementation Roadmap |
 | **9** | [Final Audit](phases/phase-9-final-audit/) | Document | Final Audit Report |
-| … | *(the Implement rung begins here: a passing audit opens it; milestones become SPECs)* | … | … |
+| **10** | [Enterprise Readiness Review](phases/phase-10-enterprise-review/) | Document | Enterprise Architecture Review |
+| … | *(the Implement rung begins here: milestones become SPECs, M1 first)* | … | … |
 
 Each phase lives in `phases/<phase-folder>/` and is fully self-contained:
 

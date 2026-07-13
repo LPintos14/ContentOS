@@ -1,0 +1,38 @@
+{
+  "_doc": "Manifest for Phase 10 — Enterprise Readiness Review. The final gate: runs the Final Enterprise Review (prompts/final-review.md) against the whole project at enterprise scale. Opts into the per-phase Self-Review gate (ADR-0002).",
+  "id": "enterprise-review",
+  "number": 10,
+  "name": "Enterprise Readiness Review",
+  "rung": "document",
+  "role": {
+    "system_prompt": "../../prompts/final-review.md",
+    "script": "../../prompts/final-review.md",
+    "master_prompt": "../../prompts/master-prompt.md"
+  },
+  "consumes": [
+    "the entire repository as of the review commit",
+    "final-audit-report (approved)",
+    "implementation-roadmap (approved)"
+  ],
+  "self_review": true,
+  "produces": {
+    "artifact": "enterprise-architecture-review",
+    "template": "REPORT-TEMPLATE.md",
+    "output": "../../artifacts/enterprise-architecture-review-<date>.md"
+  },
+  "exit_criteria": [
+    { "id": "er-scale-assumptions-applied", "text": "Every review area was tested against the seven scale assumptions, not today's scale." },
+    { "id": "er-eleven-lenses-applied",     "text": "All 11 enterprise lenses were applied; findings or justified clean passes recorded." },
+    { "id": "er-every-document-reviewed",   "text": "Every document in the repository was reviewed, mechanically and by reading." },
+    { "id": "er-recommendations-updated",   "text": "Every standing recommendation was re-examined; amendments are declared revisions." },
+    { "id": "er-substandard-rewritten",     "text": "Everything below enterprise quality was rewritten or carries a named rewrite ticket." },
+    { "id": "er-verdict-production-level",  "text": "An explicit verdict states whether production-level architecture is reached." },
+    { "id": "report-generated",             "text": "The Enterprise Architecture Review exists in artifacts/ and follows the template." }
+  ],
+  "gate": {
+    "requires_all_criteria": true,
+    "requires_approval": true,
+    "approver": "stakeholder"
+  },
+  "next": null
+}

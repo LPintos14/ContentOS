@@ -89,6 +89,13 @@
       "rung": "document",
       "path": "../phases/phase-9-final-audit",
       "manifest": "phase.json"
+    },
+    {
+      "id": "enterprise-review",
+      "number": 10,
+      "rung": "document",
+      "path": "../phases/phase-10-enterprise-review",
+      "manifest": "phase.json"
     }
   ]
 }

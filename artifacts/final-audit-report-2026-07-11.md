@@ -4,7 +4,7 @@
 **Auditor:** Chief Software Architect (CTO)
 **Date:** 2026-07-11
 **Scope:** The complete project as of commit `ce15f4c` (framework repo; no product code exists — by design)
-**Status:** Draft
+**Status:** Approved
 
 ---
 
@@ -130,6 +130,6 @@ traceability matrix remains 38/38 with two annotations rather than new rows.
 
 ### Sign-off
 - **Auditor:** Chief Software Architect (CTO) · 2026-07-11
-- **Approved by:** _pending stakeholder_ · —
+- **Approved by:** Stakeholder (Liliana) · 2026-07-11
 
 > Stakeholder approval of this passing audit **opens the Implement rung**: M1 first.
