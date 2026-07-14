@@ -14,6 +14,8 @@ Python 3 only; all checks are read-only.
 | `check_secrets.py` | Secrets policy | A credential-shaped string appears in tracked text |
 | `run_checks.py` | All of the above | Any check fails |
 | `eval_prompts.py` | Eval-gated prompt changes ([ADR-0008](../docs/decisions/adr/0008-two-tier-eval-harness.md)) | A prompt loses a section/guardrail invariant/version (Tier 1, CI); a behavioral golden task fails (Tier 2, with `CONTENTOS_MODEL_CMD`) |
+| `check_index.py` | Index freshness + learnings schema ([ADR-0011](../docs/decisions/adr/0011-learnings-one-file-per-entry.md)) | An artifact/learning exists unindexed, or a learning lacks sources/fields |
+| `audit_links.py` | The decision↔artifact navigation contract (knowledge design §6) | An ADR relates to nothing, an artifact names no governing docs, or a learning's source path doesn't resolve |
 | `checklib.py` | (shared plumbing: repo root + structured logging) | — |
 
 ## Usage
