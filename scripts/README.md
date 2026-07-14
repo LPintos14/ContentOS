@@ -17,6 +17,7 @@ Python 3 only; all checks are read-only.
 | `check_index.py` | Index freshness + learnings schema ([ADR-0011](../docs/decisions/adr/0011-learnings-one-file-per-entry.md)) | An artifact/learning exists unindexed, or a learning lacks sources/fields |
 | `audit_links.py` | The decision↔artifact navigation contract (knowledge design §6) | An ADR relates to nothing, an artifact names no governing docs, or a learning's source path doesn't resolve |
 | `watchdog.py` | Nothing fails silently (SPEC-0007; not a CI gate — an operational reader: `scan`/`ack`/`digest`) | n/a — raises alerts and writes digests; see the [runbook](../docs/guides/monitoring-runbook.md) |
+| `backup_mirror.py` | The provider-loss hedge (SPEC-0008; monthly) | The restore verification fails — at that moment you have no backup; fix first ([DR runbook](../docs/guides/disaster-recovery-runbook.md)) |
 | `checklib.py` | (shared plumbing: repo root + structured logging) | — |
 
 ## Usage

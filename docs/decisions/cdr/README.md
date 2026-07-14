@@ -25,9 +25,8 @@ obligation, or forecloses options.
 
 ## Index
 
-_No company decisions recorded yet. The first CDRs are expected to emerge from Phase -1
-(Strategic Discovery)._
-
 | CDR | Title | Status | Date |
 |-----|-------|--------|------|
-| — | — | — | — |
+| [0001](0001-public-source-available-posture.md) | Public repository with a source-available, all-rights-reserved license | Accepted | 2026-07-14 |
+| [0002](0002-management-agent-specs-on-demand.md) | Management-layer agent specs — on staffing demand, by the worker pattern | Accepted | 2026-07-14 |
+| [0003](0003-quality-manager-audits-the-curator.md) | The Quality Manager audits the Curator | Accepted | 2026-07-14 |
