@@ -157,6 +157,16 @@ All notable changes to ContentOS are documented here. The format follows
   [ADR-0010](docs/decisions/adr/0010-context-budget-in-items-and-bytes.md) (closes
   OQ-15). New guide: [Writing Prompt Evals](docs/guides/prompt-evals.md).
 
+- **Milestone M6 — Knowledge System v1**
+  ([SPEC-0006](specs/SPEC-0006-knowledge-v1.md),
+  [ADR-0011](docs/decisions/adr/0011-learnings-one-file-per-entry.md)): the Distilled
+  tier operates — the learnings register (`artifacts/learnings/`, one cited file per
+  entry, closes OQ-14/REV-9) opens seeded with three real implement-rung learnings;
+  two new battery checks in CI: `check_index` (unindexed artifacts and unsourced
+  learnings fail) and `audit_links` (the decision↔artifact navigation contract — which
+  found and resolved three real chain gaps on arrival). New guide:
+  [Knowledge Operations](docs/guides/knowledge-operations.md).
+
 ### Changed
 - Self-Review gate v2.0.1: scope wording generalized from "phases 1–8" to all build
   phases (five living documents updated; audit finding FA-03).

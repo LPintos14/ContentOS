@@ -11,7 +11,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-CHECKS = ["check_links.py", "validate_manifests.py", "check_drift.py", "check_secrets.py"]
+CHECKS = ["check_links.py", "validate_manifests.py", "check_drift.py", "check_secrets.py",
+          "check_index.py", "audit_links.py"]
 
 
 def main():

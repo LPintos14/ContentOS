@@ -37,4 +37,7 @@ phase produces (e.g. the Strategic Discovery Report, the Architecture Review Rep
 | [Self-Review Record — Phase 3](self-review-phase-3-2026-07-11.md) | 3 (gate) | Final | — |
 
 Maintained by the Knowledge Curator role; updated in the same change as any new or
-superseded artifact.
+superseded artifact — enforced by `scripts/check_index.py` in CI.
+
+The Distilled tier lives in [`learnings/`](learnings/README.md) (REV-9, ADR-0011) with
+its own index.

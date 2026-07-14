@@ -34,6 +34,8 @@ a check is a documented wish; adding a gate means adding its check in the same c
 | No secrets committed | `check-secrets` | `scripts/check_secrets.py` |
 | Gate logic itself | orchestrator tests | `tests/` |
 | Eval-gated prompt changes | `eval-prompts` (structural tier) | `scripts/eval_prompts.py` + `prompts/workers/evals/` |
+| Index freshness + learnings citation discipline | `check-index` | `scripts/check_index.py` |
+| Decision↔artifact navigation contract | `audit-links` | `scripts/audit_links.py` |
 | All of the above on every change | `ci` workflow | `.github/workflows/ci.yml` |
 
 Code-era gates (format, lint, types, coverage) join this table when the first product

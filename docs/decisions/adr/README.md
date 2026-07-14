@@ -33,3 +33,4 @@ cross-cutting pattern, a significant dependency.
 | [0008](0008-two-tier-eval-harness.md) | Two-tier eval harness, runner-agnostic cases | Accepted | 2026-07-14 |
 | [0009](0009-agent-identity-and-own-work.md) | Agent identity and the "own work" definition | Accepted | 2026-07-14 |
 | [0010](0010-context-budget-in-items-and-bytes.md) | Context budgets in items and bytes | Accepted | 2026-07-14 |
+| [0011](0011-learnings-one-file-per-entry.md) | Learnings register — one file per entry | Accepted | 2026-07-14 |
