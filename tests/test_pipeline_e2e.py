@@ -45,9 +45,11 @@ class PipelineEndToEnd(unittest.TestCase):
         self.dir.cleanup()
 
     def cli(self, *args):
+        import os
+        env = dict(os.environ, CONTENTOS_PROJECT_ROOT=str(self.root))
         return subprocess.run(
             [sys.executable, str(self.root / "contentos.py"), *args],
-            capture_output=True, text=True)
+            capture_output=True, text=True, env=env)
 
     def test_golden_path(self):
         out = self.cli("status").stdout

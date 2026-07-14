@@ -5,6 +5,10 @@ Every state-changing command appends an event (actor, timestamp, cause, evidence
 the append-only log; current state is derived by replay (the log wins — the snapshot
 file is a non-authoritative cache). See ADR-0004 and SPEC-0002.
 
+One framework serves many project instances (SPEC-0003, REV-10): an instance holds its
+own contentos.json, event log, artifacts, and cache; `CONTENTOS_PROJECT_ROOT` selects
+which instance a command operates on. The framework repo itself is instance #0.
+
 Zero dependencies — standard library only. Runs on any Python 3.
 
 Usage:
@@ -15,15 +19,20 @@ Usage:
     python contentos.py uncheck <id>                   Un-mark a criterion.
     python contentos.py approve                        Record stakeholder approval.
     python contentos.py advance                        Move to the next phase (gate must pass).
+    python contentos.py init <path> [--project <name>] Create a new project instance.
 
 Configuration:
-    CONTENTOS_ACTOR   Actor recorded on events (default: OS user). Target format per
-                      ER-04: org/project/role/instance — plain names accepted today.
-    Event log path:   pipeline.json -> "events_file" (relative to this directory).
+    CONTENTOS_PROJECT_ROOT  The instance to operate on (default: the framework repo —
+                            instance #0).
+    CONTENTOS_ACTOR         Actor recorded on events (default: OS user). Target format
+                            per ER-04: org/project/role/instance.
+    Event log path:         pipeline.json -> "events_file" (relative to instance root).
 """
+import datetime
 import getpass
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -44,23 +53,60 @@ def actor():
     return os.environ.get("CONTENTOS_ACTOR") or getpass.getuser()
 
 
+def instance_root():
+    """The project instance this command operates on (SPEC-0003 FR-2)."""
+    env = os.environ.get("CONTENTOS_PROJECT_ROOT")
+    if env:
+        return Path(env).resolve()
+    return ROOT.parent  # instance #0: the framework repo itself
+
+
+def framework_version():
+    """The running framework's commit (best effort; git is the platform tool)."""
+    try:
+        out = subprocess.run(["git", "-C", str(ROOT.parent), "rev-parse", "--short", "HEAD"],
+                             capture_output=True, text=True)
+        if out.returncode == 0:
+            return out.stdout.strip()
+    except OSError:
+        pass
+    return "unknown"
+
+
+def instance_manifest(root):
+    path = root / "contentos.json"
+    if path.exists():
+        return json.loads(path.read_text())
+    return None
+
+
 def open_store(pipeline):
-    rel = pipeline.get("events_file", "../logs/events/phase-gates.jsonl")
-    return JsonlEventStore((ROOT / rel).resolve())
+    rel = pipeline.get("events_file", "logs/events/phase-gates.jsonl")
+    return JsonlEventStore((instance_root() / rel).resolve())
 
 
 def migrate_if_needed(store, pipeline):
-    """Import a legacy snapshot as a single migration event (SPEC-0002 FR-7)."""
+    """Import a legacy snapshot as a single migration event (SPEC-0002 FR-7).
+
+    Legacy candidates are strictly instance-local: the instance's own cache, plus —
+    for instance #0 only — the pre-M3 orchestrator-dir cache. Never another
+    instance's state (isolation, SPEC-0003 AC-2).
+    """
     if store.exists():
         return
-    legacy = ROOT / pipeline.get("state_file", ".state.json")
-    if legacy.exists():
-        snapshot = json.loads(legacy.read_text())
-        store.append({
-            "kind": "migration", "actor": actor(),
-            "cause": "import of legacy snapshot .state.json (pre-event-log state)",
-            "state": snapshot,
-        })
+    cache_name = pipeline.get("state_file", ".state.json")
+    candidates = [instance_root() / cache_name]
+    if instance_root() == ROOT.parent:  # instance #0: honor the pre-M3 location
+        candidates.append(ROOT / cache_name)
+    for legacy in candidates:
+        if legacy.exists():
+            snapshot = json.loads(legacy.read_text())
+            store.append({
+                "kind": "migration", "actor": actor(),
+                "cause": "import of legacy snapshot .state.json (pre-event-log state)",
+                "state": snapshot,
+            })
+            return
 
 
 def current_state(store, pipeline):
@@ -69,7 +115,7 @@ def current_state(store, pipeline):
 
 def write_cache(pipeline, state):
     """Non-authoritative snapshot for human inspection. Never read as truth."""
-    cache = ROOT / pipeline.get("state_file", ".state.json")
+    cache = instance_root() / pipeline.get("state_file", ".state.json")
     cache.write_text(json.dumps(state, indent=2) + "\n")
 
 
@@ -93,6 +139,14 @@ def cmd_status(pipeline, store):
     entry = current_entry(pipeline, state)
     manifest = load_manifest(entry)
     ps = phase_state(state, entry["id"])
+    inst = instance_manifest(instance_root())
+    if inst:
+        pin, running = inst.get("framework_pin", "?"), framework_version()
+        line = f"Project: {inst.get('project', instance_root().name)} (framework pin: {pin})"
+        if pin not in ("self", running):
+            line += (f"\nWARNING: instance pins framework {pin} but {running} is running — "
+                     "review and bump the pin in contentos.json (ADR-0005)")
+        print(f"\n{line}", end="")
     print(f"\nContentOS — current phase: {manifest['name']} "
           f"(Phase {manifest['number']}, rung: {manifest['rung']})\n")
     print("Exit criteria:")
@@ -168,6 +222,40 @@ def cmd_advance(pipeline, store):
     print(f"Advanced: {entry['id']} -> {nxt}")
 
 
+def cmd_init(path_arg, project=None):
+    """Create a new project instance (SPEC-0003 FR-1)."""
+    target = Path(path_arg).resolve()
+    if (target / "contentos.json").exists():
+        sys.exit(f"{target} is already a ContentOS instance.")
+    name = project or target.name
+    target.mkdir(parents=True, exist_ok=True)
+    (target / "logs" / "events").mkdir(parents=True, exist_ok=True)
+    (target / "artifacts").mkdir(exist_ok=True)
+    (target / "contentos.json").write_text(json.dumps({
+        "project": name,
+        "framework_pin": framework_version(),
+        "framework_repo": "https://github.com/LPintos14/ContentOS",
+        "created": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    }, indent=2) + "\n")
+    (target / ".gitignore").write_text("# Derived snapshot cache — the event log is the truth\n.state.json\n")
+    (target / "README.md").write_text(
+        f"# {name}\n\nA ContentOS project instance (framework pin: {framework_version()}).\n\n"
+        "Drive it with the framework's orchestrator:\n\n"
+        "```bash\n"
+        f"export CONTENTOS_PROJECT_ROOT={target}\n"
+        "python3 <framework>/orchestrator/contentos.py status\n"
+        "```\n\n"
+        "- `logs/events/` — this project's append-only workflow history (committed).\n"
+        "- `artifacts/` — this project's phase deliverables.\n"
+        "- Upgrade the framework by bumping `framework_pin` in `contentos.json` (ADR-0005).\n")
+    try:
+        subprocess.run(["git", "init", "-q", str(target)], check=False)
+    except OSError:
+        pass
+    print(f"Instance '{name}' created at {target} (framework pin: {framework_version()}).")
+    print(f"Select it with: export CONTENTOS_PROJECT_ROOT={target}")
+
+
 def parse_check_args(args):
     """check <id> [--evidence <ref>] -> (criterion, evidence) or None."""
     criterion, evidence = None, None
@@ -186,11 +274,24 @@ def parse_check_args(args):
 
 
 def main():
+    args = sys.argv[1:]
+    cmd = args[0] if args else "status"
+    if cmd == "init" and len(args) >= 2:
+        project = None
+        rest = args[1:]
+        if "--project" in rest:
+            i = rest.index("--project")
+            if i + 1 >= len(rest):
+                sys.exit(__doc__)
+            project = rest[i + 1]
+            rest = rest[:i] + rest[i + 2:]
+        if len(rest) != 1:
+            sys.exit(__doc__)
+        cmd_init(rest[0], project)
+        return
     pipeline = load_pipeline()
     store = open_store(pipeline)
     migrate_if_needed(store, pipeline)
-    args = sys.argv[1:]
-    cmd = args[0] if args else "status"
     if cmd == "status":
         cmd_status(pipeline, store)
     elif cmd == "check" and parse_check_args(args[1:]):

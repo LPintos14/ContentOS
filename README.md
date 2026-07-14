@@ -69,6 +69,11 @@ project is in and enforces each phase's exit gate so no rung gets skipped.
 
 ## How to Use ContentOS
 
+> **Quick start:** [Using ContentOS on a project](docs/guides/using-contentos-on-a-project.md) —
+> create an instance with `contentos.py init`, select it with `CONTENTOS_PROJECT_ROOT`,
+> and drive the gates. One framework serves any number of project instances; this repo
+> itself is instance #0.
+
 1. Start at the lowest-numbered phase. Do not skip.
 2. Load that phase's `SYSTEM-PROMPT.md` as the operating instructions.
 3. Run the phase to completion — its README defines the exit criteria.

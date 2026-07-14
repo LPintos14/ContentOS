@@ -1,0 +1,7 @@
+{
+  "project": "ContentOS",
+  "framework_pin": "self",
+  "framework_repo": "https://github.com/LPintos14/ContentOS",
+  "created": "2026-07-11T00:00:00+00:00",
+  "_doc": "Instance #0: the framework repo is itself a ContentOS instance (SPEC-0003 FR-5). Pin 'self' means always-current by definition."
+}

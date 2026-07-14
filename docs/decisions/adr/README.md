@@ -27,3 +27,4 @@ cross-cutting pattern, a significant dependency.
 | [0002](0002-governing-prompts-and-self-review-gate.md) | Governing prompts as first-class artifacts and the Self-Review gate | Accepted | 2026-07-11 |
 | [0003](0003-github-as-consolidated-platform.md) | GitHub as the consolidated platform | Accepted | 2026-07-11 |
 | [0004](0004-event-log-storage-and-interface.md) | Event log storage and the event-store interface | Accepted | 2026-07-11 |
+| [0005](0005-instance-pinning-by-declared-version.md) | Instance pinning by declared version | Accepted | 2026-07-13 |

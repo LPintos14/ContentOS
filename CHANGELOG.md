@@ -121,6 +121,16 @@ All notable changes to ContentOS are documented here. The format follows
   split `gates`/`core`/`eventstore`/CLI (ARF-09); legacy state auto-migrates as a single
   recorded event.
 
+- **Milestone M3 — Framework/Instance Separation**
+  ([SPEC-0003](specs/SPEC-0003-instance-separation.md),
+  [ADR-0005](docs/decisions/adr/0005-instance-pinning-by-declared-version.md)): one
+  framework checkout now serves N project instances — `contentos.py init` creates an
+  instance (manifest, event log, artifacts, git repo), `CONTENTOS_PROJECT_ROOT` selects
+  it, and instances pin a framework version with advisory mismatch warnings (closes
+  ARF-03 and OQ-19; implements REV-10). This repo is declared instance #0
+  (`contentos.json`). New guide:
+  [Using ContentOS on a project](docs/guides/using-contentos-on-a-project.md).
+
 ### Changed
 - Self-Review gate v2.0.1: scope wording generalized from "phases 1–8" to all build
   phases (five living documents updated; audit finding FA-03).
