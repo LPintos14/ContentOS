@@ -41,8 +41,16 @@ def now_utc():
 
 
 def instance_root():
+    # Mirrors the CLI's resolution (contentos.instance_root, ADR-0012):
+    # env var, then nearest contentos.json above cwd, then the framework repo.
     env = os.environ.get("CONTENTOS_PROJECT_ROOT")
-    return Path(env).resolve() if env else REPO
+    if env:
+        return Path(env).resolve()
+    cwd = Path.cwd().resolve()
+    for candidate in (cwd, *cwd.parents):
+        if (candidate / "contentos.json").exists():
+            return candidate
+    return REPO
 
 
 def load_pipeline():

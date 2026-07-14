@@ -34,3 +34,4 @@ cross-cutting pattern, a significant dependency.
 | [0009](0009-agent-identity-and-own-work.md) | Agent identity and the "own work" definition | Accepted | 2026-07-14 |
 | [0010](0010-context-budget-in-items-and-bytes.md) | Context budgets in items and bytes | Accepted | 2026-07-14 |
 | [0011](0011-learnings-one-file-per-entry.md) | Learnings register — one file per entry | Accepted | 2026-07-14 |
+| [0012](0012-distribution-installer-and-claude-skill.md) | Distribution — installer script + Claude Code skill | Accepted | 2026-07-14 |

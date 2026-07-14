@@ -17,6 +17,9 @@
 ContentOS/
 ├── README.md                 Project entry point (see readme-template.md)
 ├── contentos.json            Instance manifest — this repo is instance #0 (SPEC-0003)
+├── install.sh                The installer: framework home + PATH shim + skill (ADR-0012)
+│
+├── skill/                    The Claude Code skill — the plug-and-play surface (ADR-0012)
 ├── CONTRIBUTING.md           How to contribute
 ├── CHANGELOG.md              Human-facing history of notable changes
 ├── METHODOLOGY.md            The governing methodology (the ladder)

@@ -60,10 +60,19 @@ def actor():
 
 
 def instance_root():
-    """The project instance this command operates on (SPEC-0003 FR-2)."""
+    """The project instance this command operates on (SPEC-0003 FR-2; ADR-0012).
+
+    Resolution order: CONTENTOS_PROJECT_ROOT env var; else the nearest ancestor of
+    the working directory containing contentos.json (plug-and-play: `cd my-project
+    && contentos status`); else the framework repo (instance #0).
+    """
     env = os.environ.get("CONTENTOS_PROJECT_ROOT")
     if env:
         return Path(env).resolve()
+    cwd = Path.cwd().resolve()
+    for candidate in (cwd, *cwd.parents):
+        if (candidate / "contentos.json").exists():
+            return candidate
     return ROOT.parent  # instance #0: the framework repo itself
 
 
