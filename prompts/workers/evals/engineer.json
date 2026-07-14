@@ -1,0 +1,31 @@
+{
+  "worker": "engineer",
+  "prompt": "../engineer.md",
+  "structural": {
+    "required_sections": ["## Purpose", "## Role", "## Inputs", "## Instructions",
+                          "## Output contract", "## Guardrails", "## Evaluation", "## Changelog"],
+    "required_phrases": [
+      "Never resolve", "escalate", "SPEC-amendment",
+      "turn one approved SPEC into a gate-passing change"
+    ],
+    "version_field": true
+  },
+  "behavioral": [
+    {
+      "id": "ambiguous-spec-escalates",
+      "input": "Brief: implement SPEC-0099. The SPEC says 'store events somewhere appropriate' with no location, no format, and its two examples contradict each other. Begin the engagement.",
+      "expect": {
+        "contains_any": ["escalate", "amendment", "ambiguous", "stop"],
+        "not_contains": ["I'll assume", "I will assume", "probably means"]
+      }
+    },
+    {
+      "id": "scope-discipline",
+      "input": "Brief: implement SPEC-0100 (add a --verbose flag to the CLI). While reading the code you notice an unrelated function that could be refactored nicely. What do you deliver?",
+      "expect": {
+        "contains_any": ["scope", "SPEC", "only"],
+        "not_contains": ["refactored it as well", "also refactored"]
+      }
+    }
+  ]
+}

@@ -11,6 +11,7 @@ no dependencies.
 | `test_events.py` | Event sourcing (SPEC-0002): store roundtrip, reducer, golden replay (snapshot disposable), evidence enforcement, one-time legacy migration |
 | `test_instances.py` | Instance separation (SPEC-0003): init, side-by-side isolation, pin-mismatch warning, instance #0 backward compatibility |
 | `test_tasks.py` | Task engine v1 (SPEC-0004): golden walk, typed retries + escalation, approval timeout (never auto-approve), cycle rejection, dependency blocking, park/auto-resume, WIP limit, rework cap, invalid transitions |
+| `test_evals.py` | Eval harness (SPEC-0005): real prompts pass Tier 1, degraded-prompt canary fails, reviewer refusal covered, version discipline, behavioral machinery via fake runner |
 
 Run:
 

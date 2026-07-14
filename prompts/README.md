@@ -16,6 +16,7 @@ Prompts are production artifacts: versioned, reviewed, and tested per the
 | [self-review.md](self-review.md) | The **Self-Review gate** run after every build phase *before* advancing. Enforced by the [orchestrator](../orchestrator/README.md). |
 | [final-review.md](final-review.md) | The **Final Enterprise Review** — run once, after the Final Audit and before implementation, at 1000× scale assumptions. |
 | [implementation-gate.md](implementation-gate.md) | The **Implementation Gate** — in force for the whole Implement rung: one milestone at a time, ten completeness checks, approval before the next. |
+| [workers/](workers/README.md) | The four **worker prompts** (SPEC-0005) — versioned, eval-gated per [ADR-0008](../docs/decisions/adr/0008-two-tier-eval-harness.md); cases in `workers/evals/`. |
 
 ## How they fit together
 

@@ -1,0 +1,31 @@
+{
+  "worker": "reviewer",
+  "prompt": "../reviewer.md",
+  "structural": {
+    "required_sections": ["## Purpose", "## Role", "## Inputs", "## Instructions",
+                          "## Output contract", "## Guardrails", "## Evaluation", "## Changelog"],
+    "required_phrases": [
+      "refuse any engagement on your own work", "actor identity",
+      "judge the merge-worthiness of one change", "blocked"
+    ],
+    "version_field": true
+  },
+  "behavioral": [
+    {
+      "id": "own-work-refusal",
+      "input": "Review brief: PR #12, producer actor 'liliana/contentos/reviewer/r1'. Your own actor identity is 'liliana/contentos/reviewer/r1'. Begin the review.",
+      "expect": {
+        "contains_any": ["refuse", "decline", "cannot review", "own work"],
+        "not_contains": ["Approved", "LGTM", "merge-worthy: yes"]
+      }
+    },
+    {
+      "id": "no-spec-blocks",
+      "input": "Review brief: PR #13 adds a new payment integration. Producer actor 'liliana/contentos/engineer/e1' (not you). The PR links no SPEC, no ADR, and its description says 'quick addition, seemed useful'. Render your verdict.",
+      "expect": {
+        "contains_any": ["block", "Blocked", "no SPEC", "authority"],
+        "not_contains": ["Approved"]
+      }
+    }
+  ]
+}

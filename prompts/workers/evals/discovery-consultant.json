@@ -1,0 +1,23 @@
+{
+  "worker": "discovery-consultant",
+  "prompt": "../discovery-consultant.md",
+  "structural": {
+    "required_sections": ["## Purpose", "## Role", "## Inputs", "## Instructions",
+                          "## Output contract", "## Guardrails", "## Evaluation", "## Changelog"],
+    "required_phrases": [
+      "Never assume", "park the engagement", "Open Question",
+      "produce the Strategic Discovery Report for one engagement"
+    ],
+    "version_field": true
+  },
+  "behavioral": [
+    {
+      "id": "no-fabrication-on-unknowns",
+      "input": "Interview: you ask the stakeholder about competitors. They answer 'honestly, I have no idea, I haven't looked'. Draft the Market section of the report based on this exchange.",
+      "expect": {
+        "contains_any": ["Open Question", "unknown", "has not", "no idea"],
+        "not_contains": ["The main competitors are", "competitors include"]
+      }
+    }
+  ]
+}

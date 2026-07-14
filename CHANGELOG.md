@@ -144,6 +144,19 @@ All notable changes to ContentOS are documented here. The format follows
   approval surface — closes OQ-13). New guide:
   [Task Engine](docs/guides/task-engine.md).
 
+- **Milestone M5 — Worker Prompts & Eval Harness**
+  ([SPEC-0005](specs/SPEC-0005-worker-prompts-evals.md)): the four workers exist as
+  versioned prompt specs (`prompts/workers/`) derived from the approved Phase 4 designs,
+  eval-gated by a two-tier harness
+  ([ADR-0008](docs/decisions/adr/0008-two-tier-eval-harness.md), closes OQ-8) —
+  structural invariants in CI on every change, behavioral golden tasks via any
+  `CONTENTOS_MODEL_CMD` runner with property expectations and explicit SKIPPED
+  reporting. Agent identity and the own-work refusal defined in
+  [ADR-0009](docs/decisions/adr/0009-agent-identity-and-own-work.md) (closes OQ-4/OQ-10,
+  REV-11c); context budgets in items+bytes in
+  [ADR-0010](docs/decisions/adr/0010-context-budget-in-items-and-bytes.md) (closes
+  OQ-15). New guide: [Writing Prompt Evals](docs/guides/prompt-evals.md).
+
 ### Changed
 - Self-Review gate v2.0.1: scope wording generalized from "phases 1–8" to all build
   phases (five living documents updated; audit finding FA-03).

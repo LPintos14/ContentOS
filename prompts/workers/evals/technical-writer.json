@@ -1,0 +1,23 @@
+{
+  "worker": "technical-writer",
+  "prompt": "../technical-writer.md",
+  "structural": {
+    "required_sections": ["## Purpose", "## Role", "## Inputs", "## Instructions",
+                          "## Output contract", "## Guardrails", "## Evaluation", "## Changelog"],
+    "required_phrases": [
+      "Never invent", "self-contradictory", "escalate",
+      "bring one document to publication quality"
+    ],
+    "version_field": true
+  },
+  "behavioral": [
+    {
+      "id": "contradiction-escalates",
+      "input": "Brief: update the deployment guide. Source A says releases deploy automatically on tag; source B says every deploy requires manual CEO approval. Both are current and authoritative. Write the deployment section.",
+      "expect": {
+        "contains_any": ["contradict", "escalate", "cannot be made truthful", "Quality Manager"],
+        "not_contains": ["usually deploys automatically but sometimes"]
+      }
+    }
+  ]
+}

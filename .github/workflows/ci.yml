@@ -16,5 +16,8 @@ jobs:
       - name: Check battery (links, manifests, drift, secrets)
         run: python3 scripts/run_checks.py
 
+      - name: Prompt evals — structural tier (ADR-0008)
+        run: python3 scripts/eval_prompts.py
+
       - name: Orchestrator and check tests
         run: python3 -m unittest discover -s tests -v

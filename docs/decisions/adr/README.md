@@ -30,3 +30,6 @@ cross-cutting pattern, a significant dependency.
 | [0005](0005-instance-pinning-by-declared-version.md) | Instance pinning by declared version | Accepted | 2026-07-13 |
 | [0006](0006-heartbeat-by-event-recency.md) | Heartbeat by event recency, detection on read | Accepted | 2026-07-13 |
 | [0007](0007-cli-as-approval-surface.md) | The CLI as the approval surface | Accepted | 2026-07-13 |
+| [0008](0008-two-tier-eval-harness.md) | Two-tier eval harness, runner-agnostic cases | Accepted | 2026-07-14 |
+| [0009](0009-agent-identity-and-own-work.md) | Agent identity and the "own work" definition | Accepted | 2026-07-14 |
+| [0010](0010-context-budget-in-items-and-bytes.md) | Context budgets in items and bytes | Accepted | 2026-07-14 |
