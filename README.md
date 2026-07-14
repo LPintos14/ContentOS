@@ -101,3 +101,9 @@ must meet the [quality standards](docs/foundation/quality-standards.md). Start f
 
 ContentOS follows [Semantic Versioning](docs/foundation/versioning-strategy.md). Notable
 changes are recorded in [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+Source-available, all rights reserved — see [LICENSE](LICENSE) and
+[CDR-0001](docs/decisions/cdr/0001-public-source-available-posture.md). Viewing and
+evaluation permitted; use or distribution requires written consent.

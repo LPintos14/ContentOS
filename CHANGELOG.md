@@ -179,6 +179,20 @@ All notable changes to ContentOS are documented here. The format follows
   [Monitoring Runbook](docs/guides/monitoring-runbook.md); OQ-18's one-month channel
   review scheduled for M8.
 
+- **Milestone M8 — Governance Closeout**
+  ([SPEC-0008](specs/SPEC-0008-governance-closeout.md)): the roadmap's final milestone.
+  [LICENSE](LICENSE) (source-available, all rights reserved) with the company's first
+  three CDRs — [CDR-0001](docs/decisions/cdr/0001-public-source-available-posture.md)
+  (public visibility posture, closes ARF-08/FA-05),
+  [CDR-0002](docs/decisions/cdr/0002-management-agent-specs-on-demand.md) (OQ-9:
+  management agent specs on staffing demand by the worker pattern),
+  [CDR-0003](docs/decisions/cdr/0003-quality-manager-audits-the-curator.md) (OQ-16: QM
+  audits the Curator annually). `scripts/backup_mirror.py` (dated bundle + automatic
+  restore verification) with the **first DR drill executed and verified**, logged as an
+  event; [DR runbook](docs/guides/disaster-recovery-runbook.md). OQ-2 and OQ-18 reviews
+  registered as parked engine tasks (resume 2026-08-14). On merge: repository goes
+  public, `main` gains branch protection (M1 AC-4 completed; FA-01 exception retired).
+
 ### Changed
 - Self-Review gate v2.0.1: scope wording generalized from "phases 1–8" to all build
   phases (five living documents updated; audit finding FA-03).

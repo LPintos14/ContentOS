@@ -14,6 +14,7 @@ no dependencies.
 | `test_evals.py` | Eval harness (SPEC-0005): real prompts pass Tier 1, degraded-prompt canary fails, reviewer refusal covered, version discipline, behavioral machinery via fake runner |
 | `test_knowledge.py` | Knowledge v1 (SPEC-0006): unindexed artifact fails, unsourced learning fails, linkage audit catches seeded breaks + passes on the real repo, "has X been tried?" resolves |
 | `test_watchdog.py` | Watchdog v1 (SPEC-0007): stall alert via channel command, dedup on re-scan, critical escalates once after 1h, ack stops escalation, stdout fallback, digest from real committed events |
+| `test_backup.py` | Backup/DR drill (SPEC-0008): bundle created, restore verified by clone+HEAD compare, drill event logged |
 
 Run:
 
