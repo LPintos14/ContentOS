@@ -28,3 +28,5 @@ cross-cutting pattern, a significant dependency.
 | [0003](0003-github-as-consolidated-platform.md) | GitHub as the consolidated platform | Accepted | 2026-07-11 |
 | [0004](0004-event-log-storage-and-interface.md) | Event log storage and the event-store interface | Accepted | 2026-07-11 |
 | [0005](0005-instance-pinning-by-declared-version.md) | Instance pinning by declared version | Accepted | 2026-07-13 |
+| [0006](0006-heartbeat-by-event-recency.md) | Heartbeat by event recency, detection on read | Accepted | 2026-07-13 |
+| [0007](0007-cli-as-approval-surface.md) | The CLI as the approval surface | Accepted | 2026-07-13 |

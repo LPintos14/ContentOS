@@ -19,6 +19,7 @@ phase's `SYSTEM-PROMPT.md` and script); the orchestrator holds the state and the
 | [`eventstore.py`](eventstore.py) | The `EventStore` interface (REV-11a) + JSONL backend ([ADR-0004](../docs/decisions/adr/0004-event-log-storage-and-interface.md)). |
 | [`gates.py`](gates.py) | Gate logic — pure functions. |
 | [`core.py`](core.py) | The reducer: state is derived by replaying the event log. |
+| [`tasks.py`](tasks.py) | Task engine v1 — the 13-state lifecycle, typed retries, detection-on-read clocks ([guide](../docs/guides/task-engine.md)). |
 | `../logs/events/phase-gates.jsonl` | **The system of record** — append-only events (actor, timestamp, cause, evidence). Committed. |
 | `.state.json` | Derived cache for inspection. Never read as truth — the log wins. Gitignored. |
 | `pipeline.json` → `self_review` | The shared [Self-Review gate](../prompts/self-review.md) checks, applied to any phase with `self_review: true`. |

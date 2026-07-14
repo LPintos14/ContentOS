@@ -13,7 +13,7 @@ REPO = Path(__file__).resolve().parent.parent
 
 def make_fixture(root: Path):
     (root / "phases" / "one").mkdir(parents=True)
-    for module in ("contentos.py", "gates.py", "core.py", "eventstore.py"):
+    for module in ("contentos.py", "gates.py", "core.py", "eventstore.py", "tasks.py"):
         shutil.copy(REPO / "orchestrator" / module, root / module)
     (root / "pipeline.json").write_text(json.dumps({
         "version": 1, "name": "fixture", "state_file": ".state.json",

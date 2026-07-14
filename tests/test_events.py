@@ -64,7 +64,7 @@ class CliEventTests(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
         self.root = Path(self.dir.name)
-        for module in ("contentos.py", "gates.py", "core.py", "eventstore.py"):
+        for module in ("contentos.py", "gates.py", "core.py", "eventstore.py", "tasks.py"):
             shutil.copy(REPO / "orchestrator" / module, self.root / module)
         (self.root / "phases" / "one").mkdir(parents=True)
         (self.root / "phases" / "two").mkdir(parents=True)
