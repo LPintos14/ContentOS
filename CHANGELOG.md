@@ -167,6 +167,18 @@ All notable changes to ContentOS are documented here. The format follows
   found and resolved three real chain gaps on arrival). New guide:
   [Knowledge Operations](docs/guides/knowledge-operations.md).
 
+- **Milestone M7 — Monitoring & Watchdog v1**
+  ([SPEC-0007](specs/SPEC-0007-watchdog-v1.md)): `scripts/watchdog.py` — `scan` applies
+  the engine's thresholds (task stalls, stale running tasks, approval-overdue as
+  critical, phase gates waiting on approval) with deduplicated alerts through the
+  configurable `CONTENTOS_ALERT_CMD` channel (stdout fallback, never silent) and
+  one-time escalation of unacked criticals after 1 h; `ack` records acknowledgment as
+  an event; `digest` generates the COO's weekly artifact (cycle time, approval latency,
+  rework/retry rates, escalations, register activity, and the ARF-04 evidence-audit
+  sample) to `artifacts/digests/` — first real digest committed. New guide:
+  [Monitoring Runbook](docs/guides/monitoring-runbook.md); OQ-18's one-month channel
+  review scheduled for M8.
+
 ### Changed
 - Self-Review gate v2.0.1: scope wording generalized from "phases 1–8" to all build
   phases (five living documents updated; audit finding FA-03).
