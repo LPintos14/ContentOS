@@ -33,6 +33,7 @@ a check is a documented wish; adding a gate means adding its check in the same c
 | One source of truth (ARF-06) | `check-drift` | `scripts/check_drift.py` |
 | No secrets committed | `check-secrets` | `scripts/check_secrets.py` |
 | Gate logic itself | orchestrator tests | `tests/` |
+| Eval-gated prompt changes | `eval-prompts` (structural tier) | `scripts/eval_prompts.py` + `prompts/workers/evals/` |
 | All of the above on every change | `ci` workflow | `.github/workflows/ci.yml` |
 
 Code-era gates (format, lint, types, coverage) join this table when the first product

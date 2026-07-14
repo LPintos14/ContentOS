@@ -13,6 +13,7 @@ Python 3 only; all checks are read-only.
 | `check_drift.py` | ARF-06 (one source of truth) | A phase README's exit-criteria list disagrees with its manifest |
 | `check_secrets.py` | Secrets policy | A credential-shaped string appears in tracked text |
 | `run_checks.py` | All of the above | Any check fails |
+| `eval_prompts.py` | Eval-gated prompt changes ([ADR-0008](../docs/decisions/adr/0008-two-tier-eval-harness.md)) | A prompt loses a section/guardrail invariant/version (Tier 1, CI); a behavioral golden task fails (Tier 2, with `CONTENTOS_MODEL_CMD`) |
 | `checklib.py` | (shared plumbing: repo root + structured logging) | — |
 
 ## Usage
