@@ -20,6 +20,11 @@ Usage:
     python contentos.py approve                        Record stakeholder approval.
     python contentos.py advance                        Move to the next phase (gate must pass).
     python contentos.py init <path> [--project <name>] Create a new project instance.
+    python contentos.py task <sub> ...                 Task engine (SPEC-0004): create,
+                                                       brief, queue, start, deliver,
+                                                       verdict, approve, deny, fail,
+                                                       park, resume, cancel, heartbeat,
+                                                       list, next, show.
 
 Configuration:
     CONTENTOS_PROJECT_ROOT  The instance to operate on (default: the framework repo —
@@ -39,6 +44,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import core     # noqa: E402
 import gates    # noqa: E402
+import tasks as taskmod  # noqa: E402
 from eventstore import JsonlEventStore  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
@@ -222,6 +228,267 @@ def cmd_advance(pipeline, store):
     print(f"Advanced: {entry['id']} -> {nxt}")
 
 
+def open_task_store(pipeline):
+    rel = pipeline.get("tasks_file", "logs/events/tasks.jsonl")
+    return JsonlEventStore((instance_root() / rel).resolve())
+
+
+def load_tasks(store, pipeline):
+    """Derive tasks, apply detection-on-read effects (auto-resume, SLA escalations)."""
+    tasks = taskmod.derive_tasks(store.replay())
+    pending = taskmod.on_read_events(tasks, taskmod.now_utc(), actor())
+    for event in pending:
+        store.append(event)
+        print(f"[engine] {event['kind']}: {event['task']} — {event['cause']}")
+    if pending:
+        tasks = taskmod.derive_tasks(store.replay())
+    return tasks
+
+
+def _flags(args):
+    """['--a','1','pos','--b','2'] -> ('pos', {'a':'1','b':'2'}); flags may repeat pos."""
+    positional, flags, rest = None, {}, list(args)
+    while rest:
+        token = rest.pop(0)
+        if token.startswith("--"):
+            if not rest:
+                sys.exit(f"flag {token} needs a value")
+            flags[token[2:]] = rest.pop(0)
+        elif positional is None:
+            positional = token
+        else:
+            sys.exit(f"unexpected argument: {token}")
+    return positional, flags
+
+
+def _append_task_event(store, pipeline, event):
+    store.append(event)
+
+
+def _require(tasks, task_id):
+    if task_id not in tasks:
+        sys.exit(f"Unknown task '{task_id}'. Existing: {', '.join(sorted(tasks)) or '(none)'}")
+    return tasks[task_id]
+
+
+def _guard(task, kind):
+    error = taskmod.check_transition(task, kind)
+    if error:
+        sys.exit(f"{task['id']}: {error}")
+
+
+def cmd_task(pipeline, args):
+    store = open_task_store(pipeline)
+    sub = args[0] if args else "list"
+    rest = args[1:]
+    tasks = load_tasks(store, pipeline)
+    heartbeat_hours = pipeline.get("heartbeat_hours", 24)
+
+    if sub == "create":
+        tid, f = _flags(rest)
+        if not tid or not f.get("objective"):
+            sys.exit("usage: task create <id> --objective <text> [--priority N] [--depends-on a,b]")
+        if tid in tasks:
+            sys.exit(f"Task '{tid}' already exists.")
+        deps = [d for d in f.get("depends-on", "").split(",") if d]
+        if taskmod.detect_cycle(tasks, tid, deps):
+            sys.exit(f"Refused: depends-on {deps} creates a dependency cycle (engine design §9).")
+        brief = {"objective": f["objective"], "depends_on": deps,
+                 "priority": int(f.get("priority", 100))}
+        store.append({"kind": "created", "task": tid, "actor": actor(), "brief": brief,
+                      "cause": "task registered"})
+        print(f"Created: {tid}")
+
+    elif sub == "brief":
+        tid, f = _flags(rest)
+        task = _require(tasks, tid)
+        _guard(task, "briefed")
+        brief = {}
+        for key in ("worker", "artifact", "inputs", "sla-hours", "approval"):
+            if key in f:
+                brief[key.replace("-", "_")] = f[key]
+        if "sla_hours" in brief:
+            brief["sla_hours"] = float(brief["sla_hours"])
+        if "approval" in brief:
+            brief["approval"] = brief["approval"].lower() in ("true", "yes", "1")
+        merged = dict(task["brief"], **brief)
+        missing = [k for k in taskmod.BRIEF_REQUIRED if not merged.get(k)]
+        if missing:
+            sys.exit(f"Brief incomplete — missing: {', '.join(missing)} "
+                     "(the execution contract requires them; ARF-07).")
+        store.append({"kind": "briefed", "task": tid, "actor": actor(), "brief": brief,
+                      "cause": "brief completed: execution contract satisfied"})
+        print(f"Briefed: {tid} (worker: {merged['worker']})")
+
+    elif sub == "queue":
+        tid, _ = _flags(rest)
+        task = _require(tasks, tid)
+        _guard(task, "queued")
+        unmet = taskmod.unmet_dependencies(tasks, task)
+        if unmet:
+            store.append({"kind": "blocked", "task": tid, "actor": actor(),
+                          "cause": f"hard dependencies not done: {', '.join(unmet)}"})
+            print(f"Blocked: {tid} (waiting on {', '.join(unmet)})")
+        else:
+            store.append({"kind": "queued", "task": tid, "actor": actor(),
+                          "cause": "dependencies satisfied"})
+            print(f"Queued: {tid}")
+
+    elif sub == "start":
+        tid, _ = _flags(rest)
+        task = _require(tasks, tid)
+        _guard(task, "started")
+        conflict = taskmod.wip_conflict(tasks, task)
+        if conflict:
+            sys.exit(f"WIP limit: worker '{task['brief'].get('worker')}' is already "
+                     f"running '{conflict}' (one engagement per worker — Worker Contract).")
+        store.append({"kind": "started", "task": tid, "actor": actor(),
+                      "cause": "engagement started"})
+        print(f"Running: {tid}")
+
+    elif sub == "deliver":
+        tid, f = _flags(rest)
+        task = _require(tasks, tid)
+        _guard(task, "delivered")
+        if not f.get("artifact"):
+            sys.exit("usage: task deliver <id> --artifact <ref>")
+        store.append({"kind": "delivered", "task": tid, "actor": actor(),
+                      "artifact": f["artifact"],
+                      "cause": "artifact delivered; auto-hop to in-review"})
+        print(f"In review: {tid} (artifact: {f['artifact']})")
+
+    elif sub == "verdict":
+        tid, f = _flags(rest)
+        task = _require(tasks, tid)
+        _guard(task, "verdict")
+        result = f.get("result")
+        if result not in ("pass", "fail"):
+            sys.exit("usage: task verdict <id> --result pass|fail [--findings <ref>]")
+        event = {"kind": "verdict", "task": tid, "actor": actor(), "verdict": result,
+                 "cause": "review verdict rendered"}
+        if f.get("findings"):
+            event["findings"] = f["findings"]
+        store.append(event)
+        refreshed = taskmod.derive_tasks(store.replay())[tid]
+        if refreshed["state"] == "failed":
+            store.append({"kind": "escalation", "task": tid, "actor": actor(),
+                          "reason": "rework-exhausted",
+                          "cause": f"{taskmod.MAX_REWORK_LOOPS} rework loops used — "
+                                   "Quality Manager arbitration required"})
+            print(f"Failed: {tid} (rework loops exhausted — escalated)")
+        else:
+            print(f"Verdict {result}: {tid} -> {refreshed['state']}")
+
+    elif sub in ("approve", "deny"):
+        tid, f = _flags(rest)
+        task = _require(tasks, tid)
+        _guard(task, "approved" if sub == "approve" else "denied")
+        kind = "approved" if sub == "approve" else "denied"
+        event = {"kind": kind, "task": tid, "actor": actor(),
+                 "cause": f.get("reason", f"{kind} by stakeholder via CLI (ADR-0007)")}
+        store.append(event)
+        print(f"{kind.capitalize()}: {tid}")
+
+    elif sub == "fail":
+        tid, f = _flags(rest)
+        task = _require(tasks, tid)
+        _guard(task, "failed_cmd")
+        ftype = f.get("type")
+        if ftype not in ("transient", "structural"):
+            sys.exit("usage: task fail <id> --type transient|structural --reason <text>")
+        store.append({"kind": "failed_cmd", "task": tid, "actor": actor(),
+                      "failure_type": ftype,
+                      "cause": f.get("reason", "failure reported")})
+        refreshed = taskmod.derive_tasks(store.replay())[tid]
+        if ftype == "structural":
+            store.append({"kind": "escalation", "task": tid, "actor": actor(),
+                          "reason": "structural",
+                          "cause": "structural failure — no retry; diagnosis to the owner "
+                                   f"of the broken thing: {f.get('reason', 'unspecified')}"})
+            print(f"Failed (structural): {tid} — escalated, never retried")
+        elif refreshed["state"] == "queued":
+            store.append({"kind": "retry", "task": tid, "actor": actor(),
+                          "cause": f"transient failure, attempt {refreshed['attempts']} of "
+                                   f"{taskmod.MAX_TRANSIENT_ATTEMPTS} — auto-requeued"})
+            print(f"Requeued: {tid} (transient attempt {refreshed['attempts']})")
+        else:
+            store.append({"kind": "escalation", "task": tid, "actor": actor(),
+                          "reason": "retries-exhausted",
+                          "cause": f"{taskmod.MAX_TRANSIENT_ATTEMPTS} transient retries used — "
+                                   "blocked pending Delivery Manager decision"})
+            print(f"Blocked: {tid} (retries exhausted — escalated)")
+
+    elif sub == "park":
+        tid, f = _flags(rest)
+        task = _require(tasks, tid)
+        _guard(task, "parked")
+        if not f.get("until"):
+            sys.exit("usage: task park <id> --until YYYY-MM-DD [--note <text>]")
+        store.append({"kind": "parked", "task": tid, "actor": actor(),
+                      "until": f["until"],
+                      "cause": f.get("note", "parked with resume date")})
+        print(f"Parked: {tid} until {f['until']}")
+
+    elif sub == "resume":
+        tid, _ = _flags(rest)
+        task = _require(tasks, tid)
+        _guard(task, "resumed")
+        store.append({"kind": "resumed", "task": tid, "actor": actor(),
+                      "cause": "manual resume"})
+        print(f"Queued: {tid}")
+
+    elif sub == "cancel":
+        tid, f = _flags(rest)
+        task = _require(tasks, tid)
+        _guard(task, "cancelled")
+        store.append({"kind": "cancelled", "task": tid, "actor": actor(),
+                      "cause": f.get("reason", "cancelled by authority")})
+        print(f"Cancelled: {tid}")
+
+    elif sub == "heartbeat":
+        tid, _ = _flags(rest)
+        task = _require(tasks, tid)
+        _guard(task, "heartbeat")
+        store.append({"kind": "heartbeat", "task": tid, "actor": actor(),
+                      "cause": "liveness heartbeat (ADR-0006)"})
+        print(f"Heartbeat: {tid}")
+
+    elif sub == "show":
+        tid, _ = _flags(rest)
+        task = _require(tasks, tid)
+        stale = " [STALE]" if taskmod.is_stale(task, taskmod.now_utc(), heartbeat_hours) else ""
+        print(f"\n{task['id']}: {task['state']}{stale}")
+        for key, value in sorted(task["brief"].items()):
+            print(f"  {key}: {value}")
+        print(f"  attempts: {task['attempts']} | rework: {task['rework_count']}"
+              f" | since: {task['state_since']}")
+        print(f"  history: {' -> '.join(task['history'])}\n")
+
+    elif sub in ("list", "next"):
+        now = taskmod.now_utc()
+        if sub == "next":
+            order = taskmod.schedule_order(tasks)
+            print(f"Next: {order[0]['id']}" if order else "Next: (queue empty)")
+            return
+        if not tasks:
+            print("No tasks. Create one: task create <id> --objective <text>")
+            return
+        print(f"\n{'ID':<20} {'STATE':<18} {'PRIO':<5} {'WORKER':<14} FLAGS")
+        for t in sorted(tasks.values(), key=lambda t: (t["state"] in taskmod.TERMINAL,
+                                                       t["brief"].get("priority", 100))):
+            flags = []
+            if taskmod.is_stale(t, now, heartbeat_hours):
+                flags.append("STALE")
+            if t["state"] == "parked":
+                flags.append(f"until {t['parked_until']}")
+            print(f"{t['id']:<20} {t['state']:<18} {t['brief'].get('priority', 100):<5} "
+                  f"{t['brief'].get('worker', '-'):<14} {' '.join(flags)}")
+        print()
+
+    else:
+        sys.exit(__doc__)
+
+
 def cmd_init(path_arg, project=None):
     """Create a new project instance (SPEC-0003 FR-1)."""
     target = Path(path_arg).resolve()
@@ -288,6 +555,9 @@ def main():
         if len(rest) != 1:
             sys.exit(__doc__)
         cmd_init(rest[0], project)
+        return
+    if cmd == "task":
+        cmd_task(load_pipeline(), args[1:])
         return
     pipeline = load_pipeline()
     store = open_store(pipeline)

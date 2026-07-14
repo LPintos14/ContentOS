@@ -131,6 +131,19 @@ All notable changes to ContentOS are documented here. The format follows
   (`contentos.json`). New guide:
   [Using ContentOS on a project](docs/guides/using-contentos-on-a-project.md).
 
+- **Milestone M4 — Task Engine v1**
+  ([SPEC-0004](specs/SPEC-0004-task-engine-v1.md)): the Workflow Engine's 13-state task
+  lifecycle runs for real on a dedicated event stream — briefs as the execution contract
+  (ARF-07), typed retries (transient ×3, rework ×2) with escalate-on-exhaustion,
+  approval timeouts that escalate and never auto-approve, dependency DAG with cycle
+  rejection at create, park/auto-resume by date, WIP 1-per-worker, and STALE detection.
+  Two decisions recorded:
+  [ADR-0006](docs/decisions/adr/0006-heartbeat-by-event-recency.md) (liveness by event
+  recency, detection-on-read — closes OQ-12) and
+  [ADR-0007](docs/decisions/adr/0007-cli-as-approval-surface.md) (the CLI as the
+  approval surface — closes OQ-13). New guide:
+  [Task Engine](docs/guides/task-engine.md).
+
 ### Changed
 - Self-Review gate v2.0.1: scope wording generalized from "phases 1–8" to all build
   phases (five living documents updated; audit finding FA-03).

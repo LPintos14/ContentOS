@@ -8,9 +8,9 @@
 | Stream | File | Written by |
 |--------|------|-----------|
 | Phase-gate events | `events/phase-gates.jsonl` | `orchestrator/contentos.py` via the `EventStore` interface |
+| Task events | `events/tasks.jsonl` | The task engine (`task` subcommands, SPEC-0004) |
 
-Task streams join here at milestone M4; archives compact to `archives/` quarterly per
-the long-term-memory design.
+Archives compact to `archives/` quarterly per the long-term-memory design.
 
 ## Conventions
 
