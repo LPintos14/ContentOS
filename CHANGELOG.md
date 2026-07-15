@@ -7,6 +7,13 @@ All notable changes to ContentOS are documented here. The format follows
 
 ## [Unreleased]
 
+_Nothing yet._
+
+## [0.1.0] — 2026-07-14
+
+The first release: the complete framework — design cycle (phases -1..10), all eight
+implementation milestones (M1–M8), and plug-and-play distribution.
+
 ### Added
 - Engineering Handbook (`docs/`) establishing the 20 foundational standards, strategies,
   and processes for the repository.
