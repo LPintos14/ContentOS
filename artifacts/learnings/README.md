@@ -18,6 +18,7 @@ the answer comes with its evidence. Second stop: the event log via `task list` h
 | [LRN-0001](LRN-0001-fixture-manifests-must-be-distinct.md) | Fixture manifests must be distinct per phase | learning | testing, fixtures | Active |
 | [LRN-0002](LRN-0002-legacy-fallbacks-must-be-instance-scoped.md) | Legacy fallbacks must be instance-scoped | learning | isolation, migration | Active |
 | [LRN-0003](LRN-0003-oauth-scopes-block-workflow-pushes.md) | OAuth scopes block workflow pushes | learning | platform, ci | Active |
+| [LRN-0004](LRN-0004-ci-detached-head-breaks-git-pull.md) | CI detached HEAD breaks git-pull upgrade paths | learning | ci, git, installer | Active |
 
 ## Writing an entry
 
