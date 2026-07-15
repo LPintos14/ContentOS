@@ -77,6 +77,17 @@ class InstanceTests(unittest.TestCase):
         (inst / "contentos.json").write_text(json.dumps(manifest))
         self.assertNotIn("WARNING", cli(inst, "status").stdout)
 
+    def test_cwd_autodetection_without_env(self):
+        # ADR-0012: `cd my-project && contentos status` — no env var needed.
+        inst = self.init("proj-a")
+        env = {k: v for k, v in os.environ.items() if k != "CONTENTOS_PROJECT_ROOT"}
+        out = subprocess.run([sys.executable, str(CLI), "status"],
+                             capture_output=True, text=True, env=env,
+                             cwd=str(inst / "artifacts"))  # even from a subdirectory
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn("Project: proj-a", out.stdout)
+        self.assertIn("Strategic Discovery", out.stdout)
+
     def test_instance_zero_backward_compatible(self):
         # AC-4: no env var -> the framework repo is the instance; its committed
         # event log yields the migrated meta-state (currently the last phase).

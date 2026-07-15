@@ -67,12 +67,25 @@ project is in and enforces each phase's exit gate so no rung gets skipped.
 
 ---
 
-## How to Use ContentOS
+## Quick Start
 
-> **Quick start:** [Using ContentOS on a project](docs/guides/using-contentos-on-a-project.md) —
-> create an instance with `contentos.py init`, select it with `CONTENTOS_PROJECT_ROOT`,
-> and drive the gates. One framework serves any number of project instances; this repo
-> itself is instance #0.
+```bash
+curl -fsSL https://raw.githubusercontent.com/LPintos14/ContentOS/main/install.sh | sh
+contentos init my-venture && cd my-venture
+contentos status        # Phase -1 awaits: understand the business before anything else
+```
+
+The installer puts the framework in `~/.contentos`, a `contentos` command on your PATH,
+and — if you use Claude Code — the **ContentOS skill**, so your AI agent already knows
+how to run the whole system: it adopts the governing roles, drives the phases and
+gates, runs the self-reviews, and stops at every decision that is yours. You think and
+approve; the machinery does the rest. Full walkthrough:
+[Using ContentOS on a project](docs/guides/using-contentos-on-a-project.md).
+
+One framework serves any number of project instances (this repo itself is instance #0);
+instances pin a framework version and upgrade deliberately (ADR-0005).
+
+## How to Use ContentOS
 
 1. Start at the lowest-numbered phase. Do not skip.
 2. Load that phase's `SYSTEM-PROMPT.md` as the operating instructions.

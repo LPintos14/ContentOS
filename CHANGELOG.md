@@ -193,6 +193,17 @@ All notable changes to ContentOS are documented here. The format follows
   registered as parked engine tasks (resume 2026-08-14). On merge: repository goes
   public, `main` gains branch protection (M1 AC-4 completed; FA-01 exception retired).
 
+- **Distribution — plug-and-play packaging**
+  ([ADR-0012](docs/decisions/adr/0012-distribution-installer-and-claude-skill.md)):
+  `install.sh` (framework to `~/.contentos`, `contentos` command on PATH, automatic
+  skill install, safe re-run upgrades) and the **Claude Code skill**
+  ([skill/contentos/SKILL.md](skill/contentos/SKILL.md)) that teaches any agent to
+  operate the whole system — roles, phase loop, gates, evidence, task engine, and the
+  approval discipline. The CLI now auto-detects the instance from the working directory
+  (nearest `contentos.json`; env var still wins), so `cd my-project && contentos status`
+  just works. README gains the three-command Quick Start. pip packaging deferred with a
+  trigger; template-repo distribution rejected (drift).
+
 ### Changed
 - Self-Review gate v2.0.1: scope wording generalized from "phases 1–8" to all build
   phases (five living documents updated; audit finding FA-03).

@@ -3,15 +3,28 @@
 > The front-door guide: how to run the framework against a real project — from empty
 > directory to gated, phase-by-phase progress. (SPEC-0003 / milestone M3.)
 
+## 0. Install (once)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/LPintos14/ContentOS/main/install.sh | sh
+```
+
+Framework → `~/.contentos`; `contentos` command → your PATH; the Claude Code skill →
+`~/.claude/skills/` (ADR-0012). Re-running upgrades the framework; your instances keep
+their pins.
+
 ## 1. Create the instance
 
 One framework checkout serves any number of projects. Each project is an **instance** —
 its own repository holding its manifest, event log, artifacts, and nothing else:
 
 ```bash
-python3 <framework>/orchestrator/contentos.py init ~/projects/acme-contentos --project acme
-export CONTENTOS_PROJECT_ROOT=~/projects/acme-contentos
+contentos init ~/projects/acme-contentos --project acme
+cd ~/projects/acme-contentos
 ```
+
+The CLI finds your instance from the working directory (nearest `contentos.json`);
+`CONTENTOS_PROJECT_ROOT` overrides when you need to point elsewhere.
 
 `init` creates:
 
